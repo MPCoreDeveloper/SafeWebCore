@@ -6,7 +6,7 @@
 [![.NET 10 & 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/MPCoreDeveloper/SafeWebCore/blob/master/LICENSE)
 
-**Current version:** 1.1.1
+**Current version:** 1.1.2
 
 Optional companion module for **SafeWebCore** that makes a misconfigured or unreachable
 **JWT authority fail loud before your users ever see a 401** — and optionally hardens

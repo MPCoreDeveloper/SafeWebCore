@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
+- **`SafeWebCore.JwtBearer` 1.1.2 repackages the corrected README** — the page nuget.org renders now states the multi-target support (`.NET 10 & 11`); the assembly and its dependencies are identical to 1.1.1, so this is a metadata-only patch.
 
 ### Fixed
 

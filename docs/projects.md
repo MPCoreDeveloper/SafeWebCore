@@ -520,7 +520,7 @@ SafeWebCore.JwtBearer  (standalone; depends on Microsoft.AspNetCore.Authenticati
 |---------|----------|----------------|----------------------------|
 | SafeWebCore | Production (published) | **Yes** (already) | SemVer stable. Latest: **1.10.0** (additive feature release prepared in the working tree — PermissionsFeature coverage and `EmitHstsOnlyOverHttps`; 1.9.1 was the dependency-maintenance patch) |
 | SafeWebCore.FraudDetection | Production (published) | **Yes** (already) | Independent identity. Latest: **1.2.0** (prepared 2026-11-15; 1.1.1 was the previous release) |
-| SafeWebCore.JwtBearer | Production (published) | **Yes** (already) | Independent identity. Latest: **1.1.1** (prepared 2026-11-30 as dependency maintenance — `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 on `net10.0`; 1.1.0 was the multi-targeting release) |
+| SafeWebCore.JwtBearer | Production (published) | **Yes** (already) | Independent identity. Latest: **1.1.2** (packaged README correction — the nuget.org page now states .NET 10 and .NET 11; 1.1.1 was the dependency-maintenance patch, 1.1.0 the multi-targeting release) |
 | SafeWebCore.Analyzers | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N` until the rules are proven. Latest: **1.0.0-preview.7** (prepared in the working tree — SWC007–SWC010 plus the analyzer test and mutation suites) |
 | SafeWebCore.Testing | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N`; pin deps before stable. Latest: **1.0.0-preview.8** (prepared in the working tree — `AssertHeaderValue`, `AssertHasNoHeader`, `AssertCspDirective` and the content-header fix) |
 | *.Tests | Internal | No | — |

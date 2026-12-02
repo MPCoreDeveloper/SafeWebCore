@@ -1,6 +1,6 @@
 # SafeWebCore Constitution
 
-SafeWebCore is a .NET 10 security-header middleware family for ASP.NET Core that aims for an A+ on
+SafeWebCore is a .NET 10 and .NET 11 security-header middleware family for ASP.NET Core that aims for an A+ on
 [securityheaders.com](https://securityheaders.com) out of the box. This constitution states the non-negotiable rules every
 specification, plan, task list and pull request in this repository is checked against. It is derived from
 [`AGENTS.md`](../../AGENTS.md), [Backward Compatibility Policy](../../docs/development/backward-compatibility-policy.md)

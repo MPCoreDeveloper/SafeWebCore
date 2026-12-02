@@ -195,7 +195,7 @@ Seed at authoring time, verified on 2026-09-27; the projects own this once it ch
 | Name | Version | Note |
 | --- | --- | --- |
 | Target framework | `net10.0` | .NET 10 is LTS, end of support 2028-11-14, latest patch 10.0.12 |
-| Local SDK | `11.0.100-rc.1.26425.128` | RC SDK for local builds, where build and test were verified green; its support window ends 2026-10-13, and CI builds the shipped artifacts on .NET 10.0.x |
+| Local SDK | `11.0.100-rc.1.26425.128` | RC SDK for local builds, where build and test were verified green; its support window ends 2026-10-13, and CI builds the shipped artifacts on .NET 10.0.x and 11.0.x |
 | CI SDK | `10.0.x` | `setup-dotnet` in `.github/workflows/ci.yml` |
 | Language level | `preview` | `latest` in `SafeWebCore.Analyzers` and `SafeWebCore.Testing` |
 | Analyzer package framework | `netstandard2.0` | `SafeWebCore.Analyzers`, `IncludeBuildOutput=false` |
@@ -242,7 +242,7 @@ erDiagram
 
 ```text
 developer    dotnet build|test SafeWebCore.slnx    local SDK 11.0.100-rc.1 -> green: 25 warnings, 0 errors, 168 tests
-CI           ubuntu-latest, .NET 10.0.x            restore -> build -c Release --no-incremental -> test -> pack 5 nupkgs -> upload artifact
+CI           ubuntu-latest, .NET 10.0.x + 11.0.x            restore -> build -c Release --no-incremental -> test -> pack 5 nupkgs -> upload artifact
 release      manual dotnet nuget push              SafeWebCore is published; the other four are release candidates
 runtime      consumer process                      no SafeWebCore-hosted infrastructure, nothing to deploy or operate
 environments Production enforces its configuration; report-only comes only from the *ForEnvironment overloads (AD-11)

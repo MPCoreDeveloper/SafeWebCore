@@ -12,7 +12,7 @@
   <!-- NuGet Package Metadata -->
   <PropertyGroup>
     <PackageId>SafeWebCore.JwtBearer</PackageId>
-    <Version>1.1.1</Version>
+    <Version>1.1.2</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore.JwtBearer</Product>
@@ -30,13 +30,12 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReleaseNotes>
-## v1.1.1 — Dependency maintenance
+## v1.1.2 — Packaged README correction
 
-**100% backwards compatible** — no public API or behavior change.
+**100% backwards compatible** — no public API, dependency or behavior change; the assembly is identical to 1.1.1.
 
-- `Microsoft.AspNetCore.Authentication.JwtBearer` on `net10.0` moves from 10.0.12 to 10.0.15, following the ASP.NET Core 10.0.x servicing line; `net11.0` stays on 11.0.0
-- Same public API, same defaults and the same runtime behavior on both targets — only the minimum dependency patch level changed
-- Consumers on `net10.0` now need `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 or newer
+- The packaged `README.md` (the page nuget.org renders) now states the multi-target support explicitly: the badge reads `.NET 10 &amp; 11` and the prose says the module works on **.NET 10 and .NET 11** (`net10.0` + `net11.0`).
+- Consumers on `net10.0` still need `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 or newer.
 
 See CHANGELOG.md and docs/ for full details.
     </PackageReleaseNotes>
