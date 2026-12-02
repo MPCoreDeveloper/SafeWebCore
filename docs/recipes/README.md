@@ -11,5 +11,6 @@ Practical, copy/paste-friendly guides for common SafeWebCore scenarios.
 - [Blazor with Nonce-based CSP](blazor-nonce.md)
 - [Report-Only Rollout](report-only-rollout.md)
 - [Behind Reverse Proxy / YARP / IIS / CDN](reverse-proxy.md)
+- [Fraud Detection](fraud-detection.md)
 
 These recipes assume you are using the latest v1.6+ / v1.7 features (path policy inheritance, OWASP/NSwag presets, configuration binding, environment-aware helpers, diagnostics endpoint, etc.).

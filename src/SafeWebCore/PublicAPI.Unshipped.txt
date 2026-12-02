@@ -1,1 +1,19 @@
 #nullable enable
+SafeWebCore.Builder.PermissionsFeature.AttributionReporting = 42 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.Bluetooth = 29 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.BrowsingTopics = 30 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.ClipboardRead = 31 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.ClipboardWrite = 32 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.ComputePressure = 33 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.Gamepad = 34 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.IdentityCredentialsGet = 35 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.KeyboardMap = 36 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.LocalFonts = 37 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.OtpCredentials = 38 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.PrivateStateTokenIssuance = 43 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.PrivateStateTokenRedemption = 44 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.SpeakerSelection = 39 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.StorageAccess = 40 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Builder.PermissionsFeature.WindowManagement = 41 -> SafeWebCore.Builder.PermissionsFeature
+SafeWebCore.Options.NetSecureHeadersOptions.EmitHstsOnlyOverHttps.get -> bool
+SafeWebCore.Options.NetSecureHeadersOptions.EmitHstsOnlyOverHttps.set -> void

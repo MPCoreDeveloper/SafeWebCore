@@ -6,7 +6,7 @@ looks at the code that configures the middleware, and `SafeWebCore.Testing` make
 ## SafeWebCore.Analyzers
 
 The analyzer assembly targets `netstandard2.0` — it is loaded into the compiler, not into your application — and reports
-four rules:
+ten rules:
 
 | Rule | Severity | Fires when | Fix |
 | --- | --- | --- | --- |
@@ -14,6 +14,12 @@ four rules:
 | `SWC002` | Warning | `UseCspReportOnly` is set to `true` without an environment check | Enforce in production, or make the environment decision explicit |
 | `SWC003` | Warning | A CSP source contains `'unsafe-inline'` and no nonce | Use `'nonce-{nonce}'` and the Tag Helpers (Chapter 7) |
 | `SWC004` | Warning | A CSP source is overly broad (`*`, a bare `https:`, `'unsafe-eval'`, `data:` in `script-src`) | Name the sources the site actually needs |
+| `SWC005` | Warning | `HstsValue` sets a `max-age` below one year (31536000 seconds) | Use at least `max-age=31536000`; the Strict A+ preset uses `63072000` |
+| `SWC006` | Warning | CSP `object-src` is set to a permissive value instead of `'none'` | Set `object-src` to `'none'` |
+| `SWC007` | Warning | `HstsValue` sets a `max-age` but omits `includeSubDomains` | Add `includeSubDomains` (preload requires it) |
+| `SWC008` | Warning | `Cross-Origin-Opener-Policy` is explicitly set to `unsafe-none` | Use `same-origin`, or `same-origin-allow-popups` for a popup flow |
+| `SWC009` | Warning | `PermissionsPolicyValue` is empty or whitespace, so the header denies nothing | Configure directives or set `EnablePermissionsPolicy = false` |
+| `SWC010` | Warning | COEP requires CORP while `EnableCorp` is explicitly disabled (or `CorpValue` cleared) | Re-enable CORP, or relax COEP to `credentialless` |
 
 `SWC001` is the rule that pays for the package. Registration without the middleware is the classic ASP.NET Core mistake:
 the services resolve, the application starts, and no header is ever written.

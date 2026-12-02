@@ -14,6 +14,13 @@ public sealed class NetSecureHeadersOptions
     /// <summary>Enables <c>Strict-Transport-Security</c> (HSTS). Default: <see langword="true"/>.</summary>
     public bool EnableHsts { get; set; } = true;
 
+    /// <summary>
+    /// When <see langword="true"/>, HSTS is only emitted for HTTPS requests, so the header is never
+    /// sent over plain HTTP (where browsers ignore it and a reverse proxy may cache a confusing value).
+    /// Default: <see langword="false"/> (preserves the historical always-emit behaviour).
+    /// </summary>
+    public bool EmitHstsOnlyOverHttps { get; set; }
+
     /// <summary>HSTS value. Default: <c>max-age=31536000; includeSubDomains; preload</c>.</summary>
     public string HstsValue { get; set; } = "max-age=31536000; includeSubDomains; preload";
 
@@ -183,6 +190,7 @@ public sealed class NetSecureHeadersOptions
         ArgumentNullException.ThrowIfNull(preset);
 
         EnableHsts = preset.EnableHsts;
+        EmitHstsOnlyOverHttps = preset.EmitHstsOnlyOverHttps;
         HstsValue = preset.HstsValue;
         EnableXFrameOptions = preset.EnableXFrameOptions;
         XFrameOptionsValue = preset.XFrameOptionsValue;

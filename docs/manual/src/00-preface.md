@@ -5,7 +5,7 @@ browser refuse to do the unsafe thing — a strict `Content-Security-Policy` wit
 referrer rules, cross-origin isolation, Permissions-Policy — and it does it in one line, with an **A+** on
 [securityheaders.com](https://securityheaders.com) as the target rather than an afterthought.
 
-This manual describes version **1.9.0** of the library. It is written for the developer who has to ship a service, not
+This manual describes version **1.10.0** of the library. It is written for the developer who has to ship a service, not
 only for the developer who wants to read source code: every chapter explains the behaviour you can rely on, the behaviour
 you should not rely on, and the code that exercises it.
 
@@ -55,7 +55,7 @@ diagnostics endpoint and by the analyzer package, not by an exception at runtime
 and the PDF. If you find a discrepancy between this text and the code, the code is the source of truth; please open an
 issue so the text can be corrected. Chapter 20 describes how those files become the PDF you are reading.
 
-> **Version note.** This manual is written against 1.9.0. The public API is covered by an approved snapshot in each
+> **Version note.** This manual is written against 1.10.0. The public API is covered by an approved snapshot in each
 > package, so a change to a public member is a deliberate, reviewed event rather than an accident of a refactor. Code
 > that compiled against 1.8.1 keeps compiling: every addition since then is additive, and the changelog records every
 > addition and every change of behaviour.

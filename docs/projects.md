@@ -1,4 +1,4 @@
-﻿# SafeWebCore — Project Catalog
+# SafeWebCore — Project Catalog
 
 Complete inventory of every project in this repository: purpose, target framework, dependencies, packaging status, and how it fits the product.
 
@@ -22,7 +22,10 @@ SafeWebCore/
 │   └── SafeWebCore.Testing/      # Test helpers (NuGet preview candidate)
 ├── tests/                        # Unit / integration tests
 │   ├── SafeWebCore.Tests/
-│   └── SafeWebCore.FraudDetection.Tests/
+│   ├── SafeWebCore.FraudDetection.Tests/
+│   ├── SafeWebCore.JwtBearer.Tests/
+│   ├── SafeWebCore.Analyzers.Tests/
+│   └── SafeWebCore.Testing.Tests/
 ├── examples/                     # Runnable sample apps (not packed)
 │   ├── MinimalApi/
 │   ├── MvcApp/
@@ -45,6 +48,11 @@ SafeWebCore/
 | SafeWebCore.Analyzers | `src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj` |
 | SafeWebCore.Testing | `src/SafeWebCore.Testing/SafeWebCore.Testing.csproj` |
 | SafeWebCore.Tests | `tests/SafeWebCore.Tests/SafeWebCore.Tests.csproj` |
+| SafeWebCore.FraudDetection.Tests | `tests/SafeWebCore.FraudDetection.Tests/SafeWebCore.FraudDetection.Tests.csproj` |
+| SafeWebCore.JwtBearer.Tests | `tests/SafeWebCore.JwtBearer.Tests/SafeWebCore.JwtBearer.Tests.csproj` |
+| SafeWebCore.Analyzers.Tests | `tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj` |
+| SafeWebCore.Testing.Tests | `tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj` |
+| SafeWebCore.Benchmarks | `benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj` |
 
 ### Projects **not** in the solution (still buildable standalone)
 
@@ -82,7 +90,7 @@ Coding standards are further enforced by `.editorconfig`.
 |-----------|--------|
 | **Path** | `src/SafeWebCore/` |
 | **PackageId** | `SafeWebCore` |
-| **Version (csproj)** | `1.9.0` |
+| **Version (csproj)** | `1.10.0` |
 | **TFM** | `net10.0` + `net11.0` |
 | **IsPackable** | Yes (default) |
 | **Published on nuget.org** | Yes — `1.0.0` … `1.3.5` |
@@ -220,7 +228,7 @@ Optional advanced fraud-detection module. Analyzes client fingerprints for geo-c
 |-----------|--------|
 | **Path** | `src/SafeWebCore.Analyzers/` |
 | **PackageId** | `SafeWebCore.Analyzers` |
-| **Version (csproj)** | `1.0.0-preview.2` |
+| **Version (csproj)** | `1.0.0-preview.3` |
 | **TFM** | `netstandard2.0` (Roslyn analyzer convention) |
 | **IsPackable** | Yes (`IncludeBuildOutput=false`, analyzer DLL under `analyzers/dotnet/cs`) |
 | **Published on nuget.org** | **No** |
@@ -241,11 +249,17 @@ Roslyn analyzers that catch common SafeWebCore integration mistakes at **build t
 | **SWC002** | Permanent `UseCspReportOnly = true` |
 | **SWC003** | `'unsafe-inline'` without nonce |
 | **SWC004** | Overly broad CSP sources (`*`, bare `https:`, `unsafe-eval`) |
+| **SWC005** | HSTS `max-age` below one year |
+| **SWC006** | CSP `object-src` not set to `'none'` |
+| **SWC007** | HSTS value omits `includeSubDomains` |
+| **SWC008** | `Cross-Origin-Opener-Policy` set to `unsafe-none` |
+| **SWC009** | `Permissions-Policy` value is empty |
+| **SWC010** | COEP `require-corp` while CORP is explicitly disabled |
 
 ### Dependencies
 
 - `Microsoft.CodeAnalysis.Analyzers` `5.6.0` (private)
-- `Microsoft.CodeAnalysis.CSharp` `5.6.0` (private)
+- `Microsoft.CodeAnalysis.CSharp` `5.12.0` (private)
 - No runtime dependency on SafeWebCore
 
 ### Packaging mechanics
@@ -257,7 +271,7 @@ Custom target `AddAnalyzerToPackage` places the analyzer assembly at `analyzers/
 - Correctly marked **preview**
 - No icon; no release notes property
 - Preview is appropriate until rule set and false-positive rate are validated in real apps
-- No dedicated analyzer unit-test project yet (gap)
+- Covered by `tests/SafeWebCore.Analyzers.Tests` (in the solution) — SWC001–SWC010 with positive and negative cases; the Stryker suite scores **90.67 %**
 
 ### Documentation
 
@@ -273,10 +287,10 @@ Custom target `AddAnalyzerToPackage` places the analyzer assembly at `analyzers/
 |-----------|--------|
 | **Path** | `src/SafeWebCore.Testing/` |
 | **PackageId** | `SafeWebCore.Testing` |
-| **Version (csproj)** | `1.0.0-preview.3` |
+| **Version (csproj)** | `1.0.0-preview.8` |
 | **TFM** | `net10.0` + `net11.0` |
 | **IsPackable** | Yes |
-| **Published on nuget.org** | **No** |
+| **Published on nuget.org** | **Yes** (preview) |
 | **Package readme** | `src/SafeWebCore.Testing/README.md` |
 | **Icon** | None |
 | **License** | MIT |
@@ -290,22 +304,23 @@ Consumer-facing test helpers for asserting security headers, CSP mode, and nonce
 
 | Type | Role |
 |------|------|
-| `HeaderAssertions` | `AssertHasSecurityHeaders`, CSP enforce/report-only helpers |
+| `HeaderAssertions` | `AssertHasSecurityHeaders`, `AssertHeaderExists`, `AssertHeaderValue`, `AssertHasNoHeader`, CSP enforce/report-only helpers |
 | `CspNonceAssertions` | Nonce presence / consistency |
+| `CspDirectiveAssertions` | `AssertCspDirective`, `AssertHasNoCspDirective` (exact directive values) |
 | `TestHostBootstrapExtensions` | Quick `WebApplicationFactory` / `TestServer` bootstrap |
 
 ### Dependencies
 
 - Project reference: `SafeWebCore`
 - `Microsoft.AspNetCore.Mvc.Testing` `10.0.*`
-- `xunit.v3.assert` `3.2.*`
+- `xunit.v3.assert` `4.0.3`
 
 ### Package readiness notes
 
 - Correctly marked **preview**
 - README is minimal but packable
-- Depends on floating `10.0.*` / `3.2.*` — pin exact versions before a stable release
-- No dedicated tests for the testing helpers themselves (gap)
+- `Microsoft.AspNetCore.Mvc.Testing` is pinned per target (`10.0.15` / `11.0.0`), `xunit.v3.assert` stays `4.0.3`
+- Covered by `tests/SafeWebCore.Testing.Tests` (in the solution); the Stryker suite scores **96.20 %**, and `AssertHeaderExists` now reports content headers instead of throwing
 - No package icon / release notes / SourceLink
 
 ### Documentation
@@ -497,11 +512,11 @@ SafeWebCore.JwtBearer  (standalone; depends on Microsoft.AspNetCore.Authenticati
 
 | Project | Maturity | Ship as NuGet? | Recommended version policy |
 |---------|----------|----------------|----------------------------|
-| SafeWebCore | Production (published) | **Yes** (already) | SemVer stable. Latest: **1.9.0** (prepared 2026-11-15, awaiting the tag; 1.8.1 was the previous release). Maintenance-only cycle → `1.9.x`; additive public API → `1.10.0` |
+| SafeWebCore | Production (published) | **Yes** (already) | SemVer stable. Latest: **1.10.0** (additive feature release prepared in the working tree — PermissionsFeature coverage and `EmitHstsOnlyOverHttps`; 1.9.1 was the dependency-maintenance patch) |
 | SafeWebCore.FraudDetection | Production (published) | **Yes** (already) | Independent identity. Latest: **1.2.0** (prepared 2026-11-15; 1.1.1 was the previous release) |
-| SafeWebCore.JwtBearer | Production (published) | **Yes** (already) | Independent identity. Latest: **1.1.0** (prepared 2026-11-15; 1.0.1 was the previous release, which closed the symbols/SourceLink parity gap left by 1.0.0) |
-| SafeWebCore.Analyzers | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N` until the rules are proven. Latest: **1.0.0-preview.2** (unchanged by 1.9.0 — no source change) |
-| SafeWebCore.Testing | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N`; pin deps before stable. Latest: **1.0.0-preview.3** (prepared 2026-11-15) |
+| SafeWebCore.JwtBearer | Production (published) | **Yes** (already) | Independent identity. Latest: **1.1.1** (prepared 2026-11-30 as dependency maintenance — `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 on `net10.0`; 1.1.0 was the multi-targeting release) |
+| SafeWebCore.Analyzers | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N` until the rules are proven. Latest: **1.0.0-preview.7** (prepared in the working tree — SWC007–SWC010 plus the analyzer test and mutation suites) |
+| SafeWebCore.Testing | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N`; pin deps before stable. Latest: **1.0.0-preview.8** (prepared in the working tree — `AssertHeaderValue`, `AssertHasNoHeader`, `AssertCspDirective` and the content-header fix) |
 | *.Tests | Internal | No | — |
 | examples/* | Samples | No | — |
 | Benchmarks | Internal tooling | No | — |

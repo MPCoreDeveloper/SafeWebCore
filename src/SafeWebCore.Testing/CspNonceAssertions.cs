@@ -36,12 +36,9 @@ public static class CspNonceAssertions
 
     private static string? GetCspValue(HttpResponseMessage response)
     {
-        if (response.Headers.TryGetValues("Content-Security-Policy", out var values))
-            return string.Join(" ", values);
+        var values = ResponseHeaderReader.TryGetValues(response, "Content-Security-Policy")
+            ?? ResponseHeaderReader.TryGetValues(response, "Content-Security-Policy-Report-Only");
 
-        if (response.Headers.TryGetValues("Content-Security-Policy-Report-Only", out values))
-            return string.Join(" ", values);
-
-        return null;
+        return values is null ? null : string.Join(" ", values);
     }
 }

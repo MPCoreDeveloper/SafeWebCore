@@ -116,5 +116,8 @@ the moment a deploy fails.
 The analyzer package catches the two mistakes that no runtime check can see: registration without
 `UseNetSecureHeaders()` (`SWC001`) and a permanently report-only configuration (`SWC002`), plus the two policy smells
 (`SWC003` `'unsafe-inline'` without a nonce, `SWC004` an overly broad source). Chapter 17 covers the rules; the point here
+(`SWC003` `'unsafe-inline'` without a nonce, `SWC004` an overly broad source, `SWC005`/`SWC007` a weak HSTS value,
+`SWC006` a permissive `object-src`, `SWC008` `unsafe-none` COOP, `SWC009` an empty `Permissions-Policy` and `SWC010`
+COEP `require-corp` without CORP).
 is that the validation story has three layers — the compiler, the startup validator, and the diagnostics endpoint — and
 each one answers a different question.

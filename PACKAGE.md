@@ -2,13 +2,12 @@
 
 A lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. Targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box.
 
-**Current version:** 1.9.0
+**Current version:** 1.9.1
 
-New in 1.9.0 (multi-targeting release — no public API, default, preset or configuration change):
-- **`lib/net11.0` next to `lib/net10.0`** — a .NET 11 application now resolves a build compiled against .NET 11 (C# 15 and the .NET 11 JIT) instead of falling back to the `net10.0` asset. The `net10.0` build is unchanged.
-- **C# 15 collection-expression arguments** — `[with(capacity: …)]` / `[with(comparer: …)]` where the capacity or comparer is known, so the diagnostics preview no longer grows its header map. Every emitted header value is identical.
-- **Companion packages** — `SafeWebCore.FraudDetection` moves to `1.2.0`, `SafeWebCore.JwtBearer` to `1.1.0` (its `Microsoft.AspNetCore.Authentication.JwtBearer` dependency is now per target: 10.0.12 on `net10.0`, 11.0.0 on `net11.0`), and `SafeWebCore.Testing` to `1.0.0-preview.3`.
-- **Repository** — keyless publishing through nuget.org trusted publishing, and a [mutation-testing baseline](docs/development/mutation-testing.md) that records what the test suite actually catches.
+New in 1.9.1 (dependency-maintenance patch — no public API, default, preset or configuration change):
+- **No behavior change** — the `net10.0` and `net11.0` builds behave exactly as 1.9.0 did; this patch ships the updated package readme and the companion versions below.
+- **Companion packages** — `SafeWebCore.JwtBearer` moves to `1.1.1` (`Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 on `net10.0`, 11.0.0 on `net11.0`), `SafeWebCore.Testing` to `1.0.0-preview.4` (`xunit.v3.assert` 4.0.3) and `SafeWebCore.Analyzers` to `1.0.0-preview.3` (rebuilt against Roslyn 5.12.0). `SafeWebCore.FraudDetection` stays at `1.2.0`.
+- **Multi-targeting from 1.9.0 still applies** — a .NET 11 application resolves the `lib/net11.0` build (C# 15 and the .NET 11 JIT) and a .NET 10 application keeps the unchanged `lib/net10.0` build.
 
 ## Backward Compatibility Goal
 

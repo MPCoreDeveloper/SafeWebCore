@@ -88,7 +88,7 @@ builder.Services.AddJwtBearerHardening(options =>
 
 ## What the package needs from you
 
-The package references `Microsoft.AspNetCore.Authentication.JwtBearer` per target — `10.0.12` on `net10.0` and `11.0.0`
+The package references `Microsoft.AspNetCore.Authentication.JwtBearer` per target — `10.0.15` on `net10.0` and `11.0.0`
 on `net11.0` — because each ASP.NET Core major ships for its own runtime. It does not register a scheme: you still call
 `AddAuthentication().AddJwtBearer(...)`, and the guard decorates the configuration manager that handler uses.
 

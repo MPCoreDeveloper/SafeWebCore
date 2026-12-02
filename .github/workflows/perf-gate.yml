@@ -1,0 +1,83 @@
+name: Performance gate
+
+# A trend check for the middleware hot path, run on demand and weekly.
+# It is deliberately NOT part of ci.yml, so it never blocks a pull request:
+# BenchmarkDotNet numbers vary with the runner, so a hard gate belongs to a
+# manual/scheduled run rather than to every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  middleware-benchmarks:
+    name: Middleware benchmark gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            11.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj
+
+      - name: Run middleware benchmarks
+        run: >
+          dotnet run -c Release
+          --project benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj
+          -- --filter "*MiddlewarePipelineBenchmarks*" --job short --exporters json
+
+      - name: Compare against baseline
+        shell: pwsh
+        run: |
+          $baselinePath = 'docs/benchmarks/baseline.json'
+          if (-not (Test-Path $baselinePath)) {
+            Write-Host 'No baseline file yet; recording results as an artifact instead of failing.'
+            exit 0
+          }
+
+          $report = Get-ChildItem 'BenchmarkDotNet.Artifacts/results/*.json' |
+            Where-Object { $_.Name -notlike '*full*' } |
+            Select-Object -First 1
+          if (-not $report) { throw 'No BenchmarkDotNet JSON report found.' }
+
+          $data = Get-Content $report.FullName -Raw | ConvertFrom-Json
+          $baseline = Get-Content $baselinePath -Raw | ConvertFrom-Json
+          $factor = 2.5
+          $failed = $false
+
+          foreach ($b in $data.Benchmarks) {
+            $name = $b.Method
+            if ($baseline.PSObject.Properties.Name -notcontains $name) {
+              Write-Host "$name : $([math]::Round($b.Statistics.Mean, 1)) ns (no baseline entry)"
+              continue
+            }
+            $mean = [double]$b.Statistics.Mean
+            $base = [double]$baseline.$name
+            $limit = $base * $factor
+            $status = if ($mean -le $limit) { 'OK' } else { 'REGRESSION' }
+            Write-Host "$name : mean=$([math]::Round($mean, 1)) ns, baseline=$base ns, limit=$([math]::Round($limit, 1)) ns -> $status"
+            if ($mean -gt $limit) { $failed = $true }
+          }
+
+          if ($failed) {
+            Write-Error "Performance gate failed: at least one benchmark exceeded ${factor}x its recorded baseline mean."
+          }
+
+      - name: Upload benchmark results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-results
+          path: BenchmarkDotNet.Artifacts/**
+          if-no-files-found: warn

@@ -65,7 +65,7 @@ dotnet build SafeWebCore.slnx -p:SonarProbe=true -p:TreatWarningsAsErrors=false
 - Expect each finding **twice** — once per target framework — and ignore the `[project]` suffix. Add `| Select-String 'warning S\d+:'` to see only Sonar's diagnostics.
 - This is a pre-check, not the source of truth: the dashboard still owns the resolutions, and a rule can be newer than the analyzer version pinned here.
 
-The probe run of **2026-11-15** reported exactly the eight `Won't fix` findings in the table below and nothing else. The two `S3251` false positives do not appear because the code already carries `// NOSONAR` on the `[LoggerMessage]` declarations and call sites.
+The probe run of **2026-12-01** reports exactly the seven remaining `Won't fix` findings in the table below and nothing else. The two `S3251` false positives do not appear because the code already carries `// NOSONAR` on the `[LoggerMessage]` declarations and call sites, and the previously accepted `S2094` on `AnalyzerPackageMarker` is gone because that marker type now carries its package id.
 
 ---
 
@@ -81,7 +81,8 @@ The probe run of **2026-11-15** reported exactly the eight `Won't fix` findings 
 
 ## Accepted findings
 
-Ten findings are accepted as-is: eight `Won't fix` and two `False positive`. The replacement for the eight `[Obsolete]`-related ones is a v2.0 decision; the two false positives come from generated code that SonarCloud cannot see.
+Nine findings are accepted as-is: seven `Won't fix` and two `False positive`. The replacement for the seven `[Obsolete]`- and
+API-stability-related ones is a v2.0 decision; the two false positives come from generated code that SonarCloud cannot see.
 
 | Rule | Location | Resolution | Why it stays |
 |------|----------|------------|--------------|
@@ -92,7 +93,6 @@ Ten findings are accepted as-is: eight `Won't fix` and two `False positive`. The
 | `S1133` | `FraudDetectionServiceCollectionExtensions.cs` | Won't fix | Shipped registration overload; removing it breaks existing registrations |
 | `S1133` | `WesternImpersonationDetector.cs` | Won't fix | Shipped type, fully functional; `GeoCulturalConsistencyDetector` ships additively |
 | `S2325` | `NonceService.cs` — `TryWriteNonce` | Won't fix | `static` would make existing instance calls fail to compile (`CS0176`); the body already allocates nothing |
-| `S2094` | `AnalyzerPackageMarker.cs` | Won't fix | Intentional public marker type for the analyzers package scaffold; the analyzer work is on the roadmap |
 | `S3251` | `LoggingSecurityEventSink.cs` — declaration | False positive | The `[LoggerMessage]` source generator supplies the implementation |
 | `S3251` | `LoggingSecurityEventSink.cs` — call site | False positive | Same generated implementation, so the call is not elided |
 
@@ -108,6 +108,26 @@ The pre-check surfaced four findings that were in the working tree but not yet o
 | `S2699` | `JwtAuthorityValidationGuardTests.cs` — `StartAsyncPermanentFailureWithoutFailFastCompletes` | The test now captures the exception and asserts `Assert.Null(exception)`: "completes without throwing" is an assertion, not a missing one. |
 | `S2699` | `JwtAuthorityValidationGuardTests.cs` — `StartAsyncSuccessCompletes` | Same pattern. |
 | `S1481` | `NetSecureHeadersMiddlewareTests.cs` — unused local `metrics` | Removed; the metric is observed through a `MeterListener`, and the middleware constructs its own `SafeWebCoreMetrics`, so resolving it changed nothing. |
+
+### Fixed by the local pre-check (2026-12-01)
+
+The probe run after the analyzer/testing hardening pass surfaced thirteen findings in the working tree. All were fixed in
+code — none needed a public-surface change — and the previously accepted `S2094` on `AnalyzerPackageMarker` disappeared
+along the way:
+
+| Rule | Location | Fix |
+|------|----------|-----|
+| `S2094` | `AnalyzerPackageMarker.cs` | The empty marker type gained `public const string PackageId = "SafeWebCore.Analyzers"`, so the accepted finding is gone instead of being carried forward. |
+| `S2094` | `TestHostBootstrapExtensionsTests.cs` — `Marker` | The empty fixture type became `private sealed record Marker(string Name)` and is registered with a value. |
+| `S8969` ×5 | `CspDirectiveAssertions.cs` (×2), `DetectorConstructorAndLoggingTests.cs`, `GeoCulturalConsistencyDetectorIntegrationTests.cs`, `WesternImpersonationDetectorTests.cs` | Dropped null-forgiving operators the compiler does not need after `Assert.False(string.IsNullOrEmpty(...))`, `if (string.IsNullOrEmpty(...)) return;` and `Assert.NotNull(...)`. |
+| `S3267` | `HeaderAssertions.cs` — `AssertHeaderValue` | The match loop became `Array.Exists(values, value => string.Equals(...))`. |
+| `S2699` | `JwtAuthorityValidationGuardBranchTests.cs` — `DisposeWithoutPeriodicLoopIsSafe` | The double `Dispose` is now captured with `Record.Exception` and asserted to be `null`. |
+| `S2701` ×2 | `NetSecureHeadersMiddlewareEventTests.cs` | `Assert.Equal(true/false, ...)` became `Assert.True/False((bool)property!)`. |
+| `S3903` ×2 | `examples/FraudDetectionDemo/Program.cs` | `FraudFingerprintFactory` and `ConsoleFraudEventSink` moved into their own files under `namespace FraudDetectionDemo`. |
+
+After those fixes the probe reports exactly the seven remaining accepted `Won't fix` findings and nothing else — re-run the
+command above after any refactor of these files, because SonarCloud re-anchors an issue on the line where the rule still
+fires.
 
 ### Fixed from the dashboard (2026-11-15)
 

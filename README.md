@@ -10,7 +10,7 @@
 
 **SafeWebCore** is a lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. It targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box — zero configuration required.
 
-**Current version:** 1.9.0
+**Current version:** 1.9.1
 
 ---
 
@@ -100,9 +100,11 @@ builder.Services.AddNetSecureHeaders(opts =>
 
 ---
 
-## 🆕 What's New in v1.9.0
+## 🆕 What's New in v1.9.1
 
-v1.9.0 adds a **.NET 11 build** — 100% backwards compatible with v1.8.1 and earlier: no public API, default, preset or configuration change, and no behavior change.
+v1.9.1 is a **dependency-maintenance patch** on top of v1.9.0 — 100% backwards compatible: no public API, default, preset or configuration change, and no behavior change on either target. It ships
+the updated companion versions (`SafeWebCore.JwtBearer` **1.1.1**, `SafeWebCore.Testing` **1.0.0-preview.4**,
+`SafeWebCore.Analyzers` **1.0.0-preview.3**) together with the **.NET 11 build** that v1.9.0 added:
 
 | Improvement | Detail |
 |-------------|--------|

@@ -15,7 +15,7 @@ namespace SafeWebCore.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class RegistrationWithoutMiddlewareAnalyzer : DiagnosticAnalyzer
 {
-    private static readonly ImmutableHashSet<string> RegistrationMethodNames = ImmutableHashSet.Create(
+    private readonly ImmutableHashSet<string> _registrationMethodNames = ImmutableHashSet.Create(
         StringComparer.Ordinal,
         "AddNetSecureHeaders",
         "AddNetSecureHeadersStrictAPlus",
@@ -53,7 +53,7 @@ public sealed class RegistrationWithoutMiddlewareAnalyzer : DiagnosticAnalyzer
                 var invocation = (InvocationExpressionSyntax)syntaxContext.Node;
                 var methodName = GetInvokedMethodName(invocation);
 
-                if (RegistrationMethodNames.Contains(methodName))
+                if (_registrationMethodNames.Contains(methodName))
                 {
                     registrations.Add(invocation);
                 }

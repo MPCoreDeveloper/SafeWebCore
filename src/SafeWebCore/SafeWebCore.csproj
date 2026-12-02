@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <!-- Multi-targeting: net10.0 keeps the shipped baseline, net11.0 ships the same public API
@@ -13,7 +13,7 @@
   <!-- NuGet Package Metadata -->
   <PropertyGroup>
     <PackageId>SafeWebCore</PackageId>
-    <Version>1.9.0</Version>
+    <Version>1.10.0</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore</Product>
@@ -26,14 +26,14 @@
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
         <PackageReleaseNotes>
-## v1.9.0 — Multi-targeting .NET 10 and .NET 11
+## v1.10.0 — Permissions-Policy coverage and HTTPS-only HSTS
 
-**100% backwards compatible** — the public API surface, defaults, presets and configuration paths are unchanged. The package now ships a `net11.0` asset next to the existing `net10.0` one, so a .NET 11 application resolves the build made for its runtime instead of falling back to `net10.0`.
+**100% backwards compatible** — every change is additive and opt-in; no existing symbol, default, preset or configuration path changed.
 
-**What's new:**
-- `lib/net11.0` — the same public API, compiled against .NET 11 (C# 15 and the .NET 11 JIT). `lib/net10.0` is unchanged and stays the target for .NET 10 applications.
-- C# 15 collection-expression arguments (`[with(capacity: ...)]`, `[with(comparer: ...)]`) where the capacity or comparer is known, so the diagnostics preview no longer grows its header map and the options validator passes its comparer inside the collection expression. No behavior change.
-- Repository: publishing is keyless through nuget.org trusted publishing, and mutation testing with Stryker.NET records the test-suite baseline in `docs/development/mutation-testing.md`.
+**What changed:**
+- `PermissionsFeature` now covers the current Permissions-Policy registry: `bluetooth`, `browsing-topics`, `clipboard-read`, `clipboard-write`, `compute-pressure`, `gamepad`, `identity-credentials-get`, `keyboard-map`, `local-fonts`, `otp-credentials`, `speaker-selection`, `storage-access`, `window-management`, `attribution-reporting`, `private-state-token-issuance` and `private-state-token-redemption` (16 new values, existing values untouched).
+- New `NetSecureHeadersOptions.EmitHstsOnlyOverHttps` (default `false`): when enabled, `Strict-Transport-Security` is only emitted for HTTPS requests.
+- Companion packages move with this release: `SafeWebCore.Analyzers` 1.0.0-preview.7 (adds SWC010) and `SafeWebCore.Testing` 1.0.0-preview.8.
 
 See CHANGELOG.md and docs/ for full details.
     </PackageReleaseNotes>
@@ -64,6 +64,11 @@ See CHANGELOG.md and docs/ for full details.
   <ItemGroup>
     <AdditionalFiles Include="PublicAPI.Shipped.txt" />
     <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
+  <!-- The test project exercises the internal options validator and infrastructure helpers directly. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="SafeWebCore.Tests" />
   </ItemGroup>
 
   <!-- Public API baseline enforcement (roadmap v1.4 item 1.2) -->

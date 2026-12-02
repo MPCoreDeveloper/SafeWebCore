@@ -30,6 +30,9 @@ instance by the middleware — the header is not re-concatenated on every reques
 | --- | --- | --- |
 | `DefaultSrc` | `'none'` | Deny by default; every allowed source is named explicitly |
 | `ScriptSrc` | `'nonce-{nonce}' 'strict-dynamic' https:` | A nonced script may load further scripts; no inline string injection |
+
+For WebAssembly, add the CSP Level 3 keyword `'wasm-unsafe-eval'` to `ScriptSrc` (or `ScriptSrcElem`) instead of
+`'unsafe-eval'`: it permits `WebAssembly.compile`/`instantiate` without re-opening `eval()` for JavaScript.
 | `StyleSrc` | `'nonce-{nonce}'` | Styles need the nonce too, which is why the Tag Helper exists |
 | `ImgSrc` | `'self' https: data:` | The combination that almost every site needs |
 | `ObjectSrc`, `BaseUri`, `FrameAncestors` | `'none'` | The three most common injection amplifiers |

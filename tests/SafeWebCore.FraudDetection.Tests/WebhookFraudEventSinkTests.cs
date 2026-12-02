@@ -100,11 +100,87 @@ public sealed class WebhookFraudEventSinkTests
 
         var body = await (req.Content?.ReadAsStringAsync(TestContext.Current.CancellationToken) ?? Task.FromResult(string.Empty));
 
+        // The payload is serialized compactly (WriteIndented = false), so it has no embedded newlines.
+        Assert.DoesNotContain("\n", body);
+
         var received = JsonSerializer.Deserialize<FraudEvent>(body, JsonOptions);
         Assert.NotNull(received);
         Assert.NotNull(received.Report);
         Assert.Equal(87, received.Report.SuspicionScore);
         Assert.Equal(FraudVerdict.RegionImpersonation, received.Report.Verdict);
+    }
+
+    [Fact]
+    public void ConstructorRejectsNullFactory()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+        {
+            _ = new WebhookFraudEventSink(null!, "client", "https://example.com/fraud");
+        });
+    }
+
+    [Fact]
+    public void ConstructorRejectsBlankClientName()
+    {
+        Assert.Throws<ArgumentException>(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "  ", "https://example.com/fraud");
+        });
+    }
+
+    [Fact]
+    public void ConstructorRejectsBlankUrl()
+    {
+        Assert.Throws<ArgumentException>(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "client", string.Empty);
+        });
+    }
+
+    [Fact]
+    public void ConstructorRejectsRelativeUrl()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "client", "/relative/path");
+        });
+
+        Assert.Contains("absolute", exception.Message);
+    }
+
+    [Fact]
+    public void OnFraudEventIgnoresNull()
+    {
+        var sink = new WebhookFraudEventSink(
+            new TestHttpClientFactory(new RecordingHandler(), "client"), "client", "https://example.com/fraud");
+
+        var exception = Record.Exception(() => sink.OnFraudEvent(null!));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void ConstructorRejectsNullUrl()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "client", null!);
+        });
+    }
+
+    [Fact]
+    public void OnFraudEventDoesNotSendForNullEvent()
+    {
+        var factory = new CountingHttpClientFactory();
+        var sink = new WebhookFraudEventSink(factory, "client", "https://example.com/fraud");
+
+        sink.OnFraudEvent(null!);
+
+        Assert.Equal(0, factory.CreateClientCalls);
     }
 
     private sealed class TestHttpClientFactory : IHttpClientFactory
@@ -124,6 +200,17 @@ public sealed class WebhookFraudEventSinkTests
                 throw new InvalidOperationException($"Unexpected client name {name}");
 
             return new HttpClient(_handler, disposeHandler: false);
+        }
+    }
+
+    private sealed class CountingHttpClientFactory : IHttpClientFactory
+    {
+        public int CreateClientCalls { get; private set; }
+
+        public HttpClient CreateClient(string name)
+        {
+            CreateClientCalls++;
+            return new HttpClient(new RecordingHandler(), disposeHandler: false);
         }
     }
 }

@@ -2,11 +2,13 @@
 
 Consumer-facing testing helpers for SafeWebCore.
 
-**Current version:** 1.0.0-preview.3
+**Current version:** 1.0.0-preview.8
 
 ## Features
 
 - Assert common security headers are present with expected values
+- Assert a specific header value (`AssertHeaderValue`) and that a header is absent (`AssertHasNoHeader`)
+- Assert individual CSP directives (`AssertCspDirective`, `AssertHasNoCspDirective`) with exact values
 - Assert CSP mode (enforce vs report-only)
 - Assert nonce presence and consistency
 - Bootstrap helpers for `WebApplicationFactory` and `TestServer`

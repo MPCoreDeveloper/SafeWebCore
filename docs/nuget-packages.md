@@ -2,7 +2,7 @@
 
 This document describes every packable project: identity, contents, publish status, readiness, and recommended release sequencing.
 
-**Last audited:** 2026-11-15 (the **1.9.0** multi-targeting release was prepared, packed, tagged `v1.9.0` and published the same day by `publish-nuget.yml` run [43732434990](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/43732434990); every package was then downloaded back from nuget.org and its nuspec and `lib/` folders inspected)
+**Last audited:** 2026-11-15 (the **1.9.0** multi-targeting release was prepared, packed, tagged `v1.9.0` and published the same day by `publish-nuget.yml` run [43732434990](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/43732434990); every package was then downloaded back from nuget.org and its nuspec and `lib/` folders inspected). **Superseded in the working tree on 2026-11-30:** the three companion packages were prepared for a dependency-maintenance release (core `1.9.1`, JwtBearer `1.1.1`, Testing `1.0.0-preview.4`, Analyzers `1.0.0-preview.3`); `SafeWebCore.FraudDetection` is unchanged and stays published as it is.
 **Local pack output (verified):** `artifacts/nupkg-1.9.0/`
 
 > **Canonical version form:** `<Version>` is three-part SemVer — `1.2.3`, optionally with a `-preview.N`
@@ -15,11 +15,11 @@ This document describes every packable project: identity, contents, publish stat
 
 | PackageId | csproj version | nuget.org (verified 2026-11-15) | Local pack (2026-11-15) | State |
 |-----------|----------------|---------------------------------|-------------------------|-------|
-| **SafeWebCore** | `1.9.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, **`1.9.0`** (2026-11-15) | `SafeWebCore.1.9.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0`; `lib/net10.0` unchanged |
+| **SafeWebCore** | `1.10.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15) | `SafeWebCore.1.9.0.nupkg` + `.snupkg` | **Prepared 2026-11-30** — dependency maintenance + updated packaged `PACKAGE.md`; not yet tagged or packed |
 | **SafeWebCore.FraudDetection** | `1.2.0` | `1.0.0`, `1.1.0`, `1.1.1`, **`1.2.0`** (2026-11-15) | `SafeWebCore.FraudDetection.1.2.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0`; no code change |
-| **SafeWebCore.JwtBearer** | `1.1.0` | `1.0.0`, `1.0.1`, **`1.1.0`** (2026-11-15) | `SafeWebCore.JwtBearer.1.1.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0` and the per-target `JwtBearer` dependency |
-| **SafeWebCore.Analyzers** | `1.0.0-preview.2` | `1.0.0-preview.1`, `1.0.0-preview.2` | `SafeWebCore.Analyzers.1.0.0-preview.2.nupkg` | **Unchanged** — `--skip-duplicate` reported "already exists"; bump only when its source changes |
-| **SafeWebCore.Testing** | `1.0.0-preview.3` | `1.0.0-preview.1`, `1.0.0-preview.2`, **`1.0.0-preview.3`** (2026-11-15) | `SafeWebCore.Testing.1.0.0-preview.3.nupkg` | **Released** (preview) — adds `lib/net11.0` and the per-target `Mvc.Testing` dependency |
+| **SafeWebCore.JwtBearer** | `1.1.1` | `1.0.0`, `1.0.1`, `1.1.0` (2026-11-15) | `SafeWebCore.JwtBearer.1.1.0.nupkg` + `.snupkg` | **Prepared 2026-11-30** — dependency maintenance (`JwtBearer` 10.0.15 on `net10.0`); not yet tagged or packed |
+| **SafeWebCore.Analyzers** | `1.0.0-preview.7` | `1.0.0-preview.1`, `1.0.0-preview.2` | — (not packed yet) | **Prepared** — analyzer unit tests, mutation suite and SWC005–SWC009 on top of the Roslyn 5.12.0 bump; not yet tagged or packed |
+| **SafeWebCore.Testing** | `1.0.0-preview.8` | `1.0.0-preview.1`, `1.0.0-preview.2`, `1.0.0-preview.3` (2026-11-15) | `SafeWebCore.Testing.1.0.0-preview.3.nupkg` | **Prepared** — pins `Microsoft.AspNetCore.Mvc.Testing` (`10.0.15` / `11.0.0`) and keeps `xunit.v3.assert` 4.0.3; adds the `SafeWebCore.Testing.Tests` suite, the `AssertHeaderExists` content-header fix and the `AssertHeaderValue` / `AssertHasNoHeader` / `AssertCspDirective` helpers; not yet tagged or packed |
 
 Non-packable (not NuGet candidates): test projects, examples, benchmarks.
 
@@ -71,6 +71,33 @@ foreach ($id in 'safewebcore','safewebcore.frauddetection','safewebcore.jwtbeare
   "$id -> " + ((Invoke-RestMethod "https://api.nuget.org/v3-flatcontainer/$id/index.json").versions -join ', ')
 }
 ```
+
+## Release — companion dependency maintenance (prepared 2026-11-30)
+
+A dependency-maintenance release: no public API, default, preset or behavior change. Core moves to **1.9.1** because its
+packaged readme (`PACKAGE.md`) and release notes changed — a package whose content changes needs a new version, or
+`--skip-duplicate` skips it. `SafeWebCore.FraudDetection` stays exactly as published at `1.2.0`, so the push skips it.
+
+| Order | Package | Version | What changed |
+|-------|---------|---------|--------------|
+| 1 | SafeWebCore | **1.9.1** | packaged `PACKAGE.md` and release notes updated for this release; no code, public API or behavior change |
+| 2 | SafeWebCore.JwtBearer | **1.1.1** | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.12 → **10.0.15** on `net10.0` (consumer-visible floor); `net11.0` stays 11.0.0 |
+| 3 | SafeWebCore.Testing | **1.0.0-preview.4** | `xunit.v3.assert` 4.0.1 → **4.0.3** (consumer-visible floor); still preview |
+| 4 | SafeWebCore.Analyzers | **1.0.0-preview.3** | rebuilt against `Microsoft.CodeAnalysis.Analyzers` / `.CSharp` 5.9.0 → **5.12.0**; the reference is `PrivateAssets=all`, so the nuspec still carries no dependencies |
+
+Why every touched package gets a new version: `publish-nuget.yml` pushes everything it packs with `--skip-duplicate`, so a
+package whose bits changed but whose version did not is silently skipped — the trap recorded against
+`SafeWebCore.JwtBearer` 1.0.0 and its badge-less packaged README.
+
+Checklist:
+
+- [x] Versions set in the three csprojs — `1.1.1`, `1.0.0-preview.4`, `1.0.0-preview.3`
+- [x] Consumer-visible dependency floors updated (JwtBearer 10.0.15, `xunit.v3.assert` 4.0.3)
+- [x] `PackageReleaseNotes` in the JwtBearer csproj rewritten for v1.1.1
+- [x] `CHANGELOG.md` carries the entry under `[Unreleased]`
+- [x] Build 0 warnings / 0 errors and `dotnet test` 380 passed (190 per target framework)
+- [x] Packed locally into `artifacts/nupkg-1.1.1/` and the three nuspecs read back: `SafeWebCore.JwtBearer` `1.1.1` carries `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.15` on `net10.0` and `11.0.0` on `net11.0` plus the v1.1.1 release notes, `SafeWebCore.Testing` `1.0.0-preview.4` carries `SafeWebCore` `1.9.0` with `Mvc.Testing` `10.0.15` / `11.0.0` and `xunit.v3.assert` `4.0.3`, and `SafeWebCore.Analyzers` `1.0.0-preview.3` is dependency-free with the `analyzers/dotnet/cs` layout
+- [ ] Tag and push — deliberately left to the maintainer
 
 ## How to pack locally
 
@@ -183,7 +210,7 @@ deleted afterwards.
 | Field | Value |
 |-------|--------|
 | PackageId | `SafeWebCore` |
-| Current csproj Version | `1.9.0` (release prepared 2026-11-15, not yet tagged; `1.8.1` was the previous release) |
+| Current csproj Version | `1.10.0` (additive feature release prepared 2026-12-01, not yet tagged; `1.9.1` was the dependency-maintenance patch) |
 | Authors | MPCoreDeveloper |
 | Company | Posseth Software |
 | License | MIT (`PackageLicenseExpression`) |
@@ -321,7 +348,7 @@ dotnet add package SafeWebCore.FraudDetection
 | Package icon | ✅ `icon.png` packed since 2026-09-27 |
 | Symbol package / SourceLink | ✅ `.snupkg` + SourceLink since 2026-09-27 |
 | `PackageReleaseNotes` | ✅ Present for 1.1.1 in the nuspec |
-| Example app using the module | **Missing** |
+| Example app using the module | ✅ `examples/FraudDetectionDemo` + `docs/recipes/fraud-detection.md` |
 | In solution test project for CI | ✅ `tests/SafeWebCore.FraudDetection.Tests` is in `SafeWebCore.slnx` |
 | Changelog entry for the next publish | ✅ `[1.8.1]` section plus the embedded release notes |
 | nuget.org listing | ✅ `1.0.0` and `1.1.0` published (2026-09-28, with the `v1.8.0` tag); `1.1.1` with `v1.8.1` (2026-09-29) |
@@ -332,7 +359,7 @@ dotnet add package SafeWebCore.FraudDetection
 2. ~~Add `PackageReleaseNotes` for 1.1.0~~ — done 2026-09-27 (additive `RiskLevel.Unclassified`, the fail-closed mappings and the sink-failure counter).
 3. ~~Confirm public API Unshipped entries intended for 1.1.0 are promoted/shipped~~ — done 2026-09-27 (all 55 entries promoted into `PublicAPI.Shipped.txt`).
 4. Add a short “Getting started with FraudDetection” link from root README / docs index.
-5. Prefer an example or recipe showing registration + `Analyze` + sink.
+5. ~~Prefer an example or recipe showing registration + `Analyze` + sink.~~ — done: `examples/FraudDetectionDemo` and `docs/recipes/fraud-detection.md`.
 6. ~~Tag git appropriately; document multi-package versioning~~ — done: `v1.8.0` covers core 1.8.0 + fraud 1.1.0, and `v1.8.1` covers core 1.8.1 + fraud 1.1.1 (see the versioning note below).
 7. The tag push publishes it (`publish-nuget.yml` pushes every package with `--skip-duplicate`); the manual equivalent stays: `dotnet nuget push artifacts/nuget/SafeWebCore.FraudDetection.1.1.1.nupkg --source https://api.nuget.org/v3/index.json`
 
@@ -349,14 +376,14 @@ Core ships **1.8.1** and FraudDetection **1.1.1** from the same `v1.8.1` tag (**
 | Field | Value |
 |-------|--------|
 | PackageId | `SafeWebCore.JwtBearer` |
-| Version | `1.1.0` (csproj; release prepared 2026-11-15, not yet tagged — `1.0.1` was the previous release) |
+| Version | `1.1.1` (csproj; dependency-maintenance release prepared 2026-11-30, not yet tagged — `1.1.0` was the previous release) |
 | Authors / Company | MPCoreDeveloper / Posseth Software |
 | License | MIT |
 | Project URL | https://github.com/MPCoreDeveloper/SafeWebCore |
 | Readme in package | `src/SafeWebCore.JwtBearer/README.md` |
 | Icon | `icon.png` |
 | TFM | `net10.0` + `net11.0` |
-| Depends on | `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.12` (`net10.0`) / `11.0.0` (`net11.0`) — each ASP.NET Core major ships for its own runtime |
+| Depends on | `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.15` (`net10.0`) / `11.0.0` (`net11.0`) — each ASP.NET Core major ships for its own runtime |
 
 ## Purpose
 
@@ -412,7 +439,7 @@ dotnet nuget push artifacts/nupkg/SafeWebCore.JwtBearer.1.0.1.nupkg --api-key "<
 | Field | Value |
 |-------|--------|
 | PackageId | `SafeWebCore.Analyzers` |
-| Version | `1.0.0-preview.2` (published 2026-09-29; unchanged for 1.9.0 because its source did not change) |
+| Version | `1.0.0-preview.4` (csproj; adds analyzer unit tests + SWC005/SWC006 on top of the Roslyn 5.9.0 → 5.12.0 bump — not yet tagged) |
 | TFM | `netstandard2.0` |
 | Packaging style | Analyzer-only (`IncludeBuildOutput=false`) |
 | DLL path in nupkg | `analyzers/dotnet/cs/SafeWebCore.Analyzers.dll` |
@@ -446,14 +473,14 @@ No `lib/` folder (correct for pure analyzers).
 | Analyzer packaging layout | Pass |
 | Preview versioning | Pass |
 | README documents rules | Pass |
-| Dedicated analyzer tests | **Gap** |
+| Dedicated analyzer tests | ✅ `tests/SafeWebCore.Analyzers.Tests` covers SWC001–SWC006 (positive + negative) |
 | Icon / release notes | Optional for preview |
 
 ## Publish guidance
 
-- Published as **preview** (`1.0.0-preview.2`); subsequent releases stay preview until analyzer unit tests exist.
+- Published as **preview** (`1.0.0-preview.2`); the next release `1.0.0-preview.4` adds the analyzer unit test suite and SWC005/SWC006.
 - Document install with `PrivateAssets=all`.
-- Do **not** mark stable until analyzer unit tests exist and false-positive review is done on sample apps.
+- Analyzer unit tests now exist; a stable `1.0.0` release becomes possible after a false-positive review on the sample apps.
 
 ```xml
 <PackageReference Include="SafeWebCore.Analyzers" Version="1.0.0-preview.2">
@@ -472,10 +499,10 @@ No `lib/` folder (correct for pure analyzers).
 | Field | Value |
 |-------|--------|
 | PackageId | `SafeWebCore.Testing` |
-| Version | `1.0.0-preview.3` (csproj; release prepared 2026-11-15, not yet tagged — `1.0.0-preview.2` was the previous one) |
+| Version | `1.0.0-preview.5` (csproj; pins the `Mvc.Testing` floor, not yet tagged — `1.0.0-preview.3` was the previous published one) |
 | TFM | `net10.0` + `net11.0` |
 | Depends on | `SafeWebCore` (project → becomes package dependency on pack) |
-| Also depends on | `Microsoft.AspNetCore.Mvc.Testing` `10.0.*` (floating, `net10.0`) / `11.0.*` (floating, `net11.0`), `xunit.v3.assert` `4.0.1` (pinned) |
+| Also depends on | `Microsoft.AspNetCore.Mvc.Testing` `10.0.15` (`net10.0`) / `11.0.0` (`net11.0`), `xunit.v3.assert` `4.0.3` (all pinned) |
 | Readme | `src/SafeWebCore.Testing/README.md` |
 | nuget.org | **Published** — `1.0.0-preview.1`, `1.0.0-preview.2` (2026-09-29) |
 
@@ -504,15 +531,15 @@ lib/net11.0/SafeWebCore.Testing.xml
 | Builds / packs | Pass |
 | Preview version | Pass |
 | README example | Minimal but usable |
-| Floating dependency versions (`10.0.*`) | **Risk** — only `Microsoft.AspNetCore.Mvc.Testing` still floats; pin it before stable. `xunit.v3.assert` is pinned to `4.0.1` |
+| Dependency versions | ✅ Pinned — `Microsoft.AspNetCore.Mvc.Testing` `10.0.15` / `11.0.0`, `xunit.v3.assert` `4.0.3` |
 | Package dependency on SafeWebCore version | Keep aligned when releasing |
 | Tests for helpers | **Gap** |
 | Icon / release notes / symbols | Optional for preview |
 
 ## Publish guidance
 
-- Next release: **`1.0.0-preview.3`**, shipping with `v1.9.0` (adds `lib/net11.0` and the per-target `Mvc.Testing` dependency). Still preview.
-- The `SafeWebCore` dependency resolves to a version that is live on nuget.org in the same batch: `1.0.0-preview.3` packs a dependency on core **1.9.0**, and both ship from the `v1.9.0` tag, so no consumer can resolve a core version that does not exist yet.
+- Next release: **`1.0.0-preview.8`** (pins `Microsoft.AspNetCore.Mvc.Testing` `10.0.15` / `11.0.0`, keeps `xunit.v3.assert` `4.0.3`; adds the `SafeWebCore.Testing.Tests` suite and fixes `AssertHeaderExists` for content headers). Still preview.
+- The `SafeWebCore` dependency must resolve to a version that is live on nuget.org in the same batch, so no consumer can resolve a core version that does not exist yet.
 - Previously published: `1.0.0-preview.2` with the `v1.8.1` tag (2026-09-29).
 
 ---

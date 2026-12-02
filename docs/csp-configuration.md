@@ -280,6 +280,7 @@ The CSP builder (`CspBuilder`) uses `StringBuilder` internally to eliminate ~20 
 | `'self'` | Same origin only |
 | `'unsafe-inline'` | Allow inline scripts/styles (**avoid!**) |
 | `'unsafe-eval'` | Allow `eval()` (**avoid!**) |
+| `'wasm-unsafe-eval'` | Allow WebAssembly compilation without allowing `eval()` (CSP Level 3) |
 | `'nonce-{nonce}'` | Allow resources with matching nonce |
 | `'strict-dynamic'` | Trust scripts loaded by already-trusted scripts |
 | `https:` | Allow any HTTPS source |

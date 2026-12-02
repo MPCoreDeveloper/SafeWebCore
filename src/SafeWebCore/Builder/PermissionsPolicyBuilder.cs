@@ -124,6 +124,22 @@ public sealed class PermissionsPolicyBuilder
         PermissionsFeature.Usb => "usb",
         PermissionsFeature.WebShare => "web-share",
         PermissionsFeature.XrSpatialTracking => "xr-spatial-tracking",
+        PermissionsFeature.Bluetooth => "bluetooth",
+        PermissionsFeature.BrowsingTopics => "browsing-topics",
+        PermissionsFeature.ClipboardRead => "clipboard-read",
+        PermissionsFeature.ClipboardWrite => "clipboard-write",
+        PermissionsFeature.ComputePressure => "compute-pressure",
+        PermissionsFeature.Gamepad => "gamepad",
+        PermissionsFeature.IdentityCredentialsGet => "identity-credentials-get",
+        PermissionsFeature.KeyboardMap => "keyboard-map",
+        PermissionsFeature.LocalFonts => "local-fonts",
+        PermissionsFeature.OtpCredentials => "otp-credentials",
+        PermissionsFeature.SpeakerSelection => "speaker-selection",
+        PermissionsFeature.StorageAccess => "storage-access",
+        PermissionsFeature.WindowManagement => "window-management",
+        PermissionsFeature.AttributionReporting => "attribution-reporting",
+        PermissionsFeature.PrivateStateTokenIssuance => "private-state-token-issuance",
+        PermissionsFeature.PrivateStateTokenRedemption => "private-state-token-redemption",
         _ => throw new ArgumentOutOfRangeException(nameof(feature), feature, null)
     };
 }

@@ -23,11 +23,21 @@
 
     <!-- Package metadata -->
     <PackageId>SafeWebCore.Analyzers</PackageId>
-    <Version>1.0.0-preview.2</Version>
+    <Version>1.0.0-preview.7</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore.Analyzers</Product>
     <Description>Roslyn analyzers for SafeWebCore. Catches common integration mistakes at build time (e.g. registering services without adding the middleware).</Description>
+    <PackageReleaseNotes>
+## v1.0.0-preview.7 — Four new rules
+
+- New SWC007: warns when `HstsValue` sets a `max-age` but omits `includeSubDomains` (subdomains stay unprotected and the policy is not preload-eligible).
+- New SWC008: warns when `Cross-Origin-Opener-Policy` is explicitly set to `unsafe-none`, through `CoopValue` or the fluent `CoopUnsafeNone()` builder call.
+- New SWC009: warns when `PermissionsPolicyValue` is empty or whitespace, so the emitted `Permissions-Policy` header denies no browser feature.
+- All three rules ship with positive and negative unit tests and are covered by the mutation suite (90.48 %); the remaining survivors are equivalent `ConfigureGeneratedCodeAnalysis` / `EnableConcurrentExecution` statements.
+- New SWC010: warns when `CoepValue` requires CORP while `EnableCorp` is explicitly disabled (or `CorpValue` cleared), because cross-origin subresources without a CORP header will be blocked.
+- No change to SWC001–SWC006.
+    </PackageReleaseNotes>
     <PackageTags>safewebcore;analyzers;roslyn;security;aspnetcore;diagnostics</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/MPCoreDeveloper/SafeWebCore</PackageProjectUrl>
@@ -48,11 +58,11 @@
   </Target>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0">
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

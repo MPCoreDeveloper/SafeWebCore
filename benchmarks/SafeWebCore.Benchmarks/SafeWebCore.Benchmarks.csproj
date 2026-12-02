@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
     <!-- BenchmarkDotNet requires instance (non-static) benchmark methods; suppress CA1822 project-wide -->
     <NoWarn>$(NoWarn);CA1822</NoWarn>
   </PropertyGroup>

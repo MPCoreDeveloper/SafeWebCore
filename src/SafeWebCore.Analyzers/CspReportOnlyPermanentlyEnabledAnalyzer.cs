@@ -25,53 +25,33 @@ public sealed class CspReportOnlyPermanentlyEnabledAnalyzer : DiagnosticAnalyzer
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
         context.EnableConcurrentExecution();
 
+        // A single registration covers assignments, object initializers and 'with' initializers:
+        // every "UseCspReportOnly = true" is a SimpleAssignmentExpression node (identifier or
+        // member-access form), so this catches both "options.UseCspReportOnly = true" and
+        // "new NetSecureHeadersOptions { UseCspReportOnly = true }".
         context.RegisterSyntaxNodeAction(AnalyzeAssignment, SyntaxKind.SimpleAssignmentExpression);
-        context.RegisterSyntaxNodeAction(AnalyzeObjectInitializer, SyntaxKind.ObjectInitializerExpression);
     }
 
     private static void AnalyzeAssignment(SyntaxNodeAnalysisContext context)
     {
         var assignment = (AssignmentExpressionSyntax)context.Node;
 
-        if (IsUseCspReportOnlyTrue(assignment.Left, assignment.Right))
+        if (!string.Equals(
+                SyntaxHelpers.GetAssignedMemberName(assignment.Left),
+                PropertyName,
+                StringComparison.Ordinal))
         {
-            Report(context, assignment.GetLocation());
+            return;
         }
-    }
 
-    private static void AnalyzeObjectInitializer(SyntaxNodeAnalysisContext context)
-    {
-        var initializer = (InitializerExpressionSyntax)context.Node;
-
-        foreach (var expression in initializer.Expressions)
+        if (assignment.Right is not LiteralExpressionSyntax literal ||
+            !literal.IsKind(SyntaxKind.TrueLiteralExpression))
         {
-            if (expression is AssignmentExpressionSyntax assignment &&
-                IsUseCspReportOnlyTrue(assignment.Left, assignment.Right))
-            {
-                Report(context, assignment.GetLocation());
-            }
+            return;
         }
-    }
 
-    private static bool IsUseCspReportOnlyTrue(ExpressionSyntax left, ExpressionSyntax right)
-    {
-        if (left is not IdentifierNameSyntax identifier)
-            return false;
-
-        if (!string.Equals(identifier.Identifier.ValueText, PropertyName, StringComparison.Ordinal))
-            return false;
-
-        // Check if it's being set to the literal 'true'
-        return right is LiteralExpressionSyntax literal &&
-               literal.IsKind(SyntaxKind.TrueLiteralExpression);
-    }
-
-    private static void Report(SyntaxNodeAnalysisContext context, Location location)
-    {
-        var diagnostic = Diagnostic.Create(
+        context.ReportDiagnostic(Diagnostic.Create(
             DiagnosticDescriptors.CspReportOnlyPermanentlyEnabled,
-            location);
-
-        context.ReportDiagnostic(diagnostic);
+            assignment.GetLocation()));
     }
 }

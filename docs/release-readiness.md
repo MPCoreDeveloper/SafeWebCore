@@ -83,11 +83,11 @@ snapshot.
 
 ### Deliberately still open after 1.8.1
 
-- No CI performance gate for the middleware hot path (benchmarks exist but do not run in the pipeline).
-- No CI smoke test that installs the freshly packed packages into a throwaway app.
-- `benchmarks/SafeWebCore.Benchmarks` is not marked `IsPackable=false`.
-- `global.json` pins the test runner but not `sdk.version`, so a build can pick up a preview SDK.
-- `Microsoft.AspNetCore.Mvc.Testing` still floats on `10.0.*` in `SafeWebCore.Testing`.
+- ✅ **Closed** — perf gate: `.github/workflows/perf-gate.yml` (workflow_dispatch + weekly; deliberately not a PR blocker).
+- ✅ **Closed** — the `Smoke-test the packed packages` step in `ci.yml` installs the freshly packed `SafeWebCore` nupkg into a throwaway app.
+- ✅ **Closed** — `IsPackable=false` set in `benchmarks/SafeWebCore.Benchmarks`.
+- ✅ **Closed** — `global.json` pins `sdk.version` `11.0.100` (`rollForward: latestFeature`, `allowPrerelease: false`).
+- ✅ **Closed** — `Microsoft.AspNetCore.Mvc.Testing` pinned to `10.0.15` / `11.0.0` in `SafeWebCore.Testing` (`1.0.0-preview.5`).
 
 ---
 
@@ -239,7 +239,7 @@ Fraud tests can be forgotten in local `dotnet test` on the solution alone (this 
 | FraudDetection missing icon / symbols / SourceLink / release notes | Weaker package UX | Mirror core csproj packaging block |
 | Testing/Analyzers missing icons | Minor | Optional for preview |
 | Floating package versions in Testing (`10.0.*`, `3.2.*`) | Non-reproducible restores | Pin before stable |
-| No analyzer unit tests | Rule regressions possible | Add analyzer test project |
+| No analyzer unit tests | Rule regressions possible | ✅ Closed — `tests/SafeWebCore.Analyzers.Tests` added |
 | No tests for Testing helpers | Helper regressions | Add small test project or cover via core tests |
 | No FraudDetection sample app | Adoption friction | Add example or `docs/recipes/fraud-detection.md` |
 | PACKAGE.md archive links still point at old paths | Broken links on nuget.org readme | Fix to `docs/archive/...` |

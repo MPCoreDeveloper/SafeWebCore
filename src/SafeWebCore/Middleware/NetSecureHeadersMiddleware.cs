@@ -151,7 +151,7 @@ public sealed class NetSecureHeadersMiddleware : IMiddleware
     {
         var headers = response.Headers;
 
-        AddIfEnabled(headers, options.EnableHsts, HeaderNames.StrictTransportSecurity, options.HstsValue);
+        AddIfEnabled(headers, options.EnableHsts && (!options.EmitHstsOnlyOverHttps || response.HttpContext.Request.IsHttps), HeaderNames.StrictTransportSecurity, options.HstsValue);
         AddIfEnabled(headers, options.EnableXFrameOptions, HeaderNames.XFrameOptions, options.XFrameOptionsValue);
         AddIfEnabled(headers, options.EnableXContentTypeOptions, HeaderNames.XContentTypeOptions, options.XContentTypeOptionsValue);
         AddIfEnabled(headers, options.EnableReferrerPolicy, HeaderNames.ReferrerPolicy, options.ReferrerPolicyValue);

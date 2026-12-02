@@ -48,6 +48,26 @@ jobs:
           dotnet pack src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
           dotnet pack src/SafeWebCore.Testing/SafeWebCore.Testing.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
 
+      - name: Smoke-test the packed packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SMOKE="artifacts/smoke-app"
+          rm -rf "$SMOKE"
+          dotnet new web -n SmokeApp -o "$SMOKE" --no-restore
+          LOCAL_SOURCE="$(cd artifacts/nupkg && pwd)"
+          cat > "$SMOKE/nuget.config" <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="local" value="$LOCAL_SOURCE" />
+            </packageSources>
+          </configuration>
+          EOF
+          dotnet add "$SMOKE/SmokeApp.csproj" package SafeWebCore
+          dotnet build "$SMOKE/SmokeApp.csproj" -c Release
+
       - name: Upload packages
         uses: actions/upload-artifact@v7
         with:

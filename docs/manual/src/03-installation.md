@@ -9,7 +9,7 @@ dotnet add package SafeWebCore
 ```
 
 ```xml
-<PackageReference Include="SafeWebCore" Version="1.9.0" />
+<PackageReference Include="SafeWebCore" Version="1.10.0" />
 ```
 
 The package ships two assemblies: `lib/net10.0` and `lib/net11.0`. A .NET 11 application resolves the build compiled

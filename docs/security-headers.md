@@ -12,8 +12,11 @@ SafeWebCore adds the following security headers to every HTTP response. Each hea
 |---------|---------|-----------|
 | `EnableHsts` | `true` | `true` |
 | `HstsValue` | `max-age=31536000; includeSubDomains; preload` | `max-age=63072000; includeSubDomains; preload` |
+| `EmitHstsOnlyOverHttps` | `false` | `false` |
 
 **What it does:** Forces browsers to only use HTTPS for your domain. The `preload` directive allows submission to the [HSTS preload list](https://hstspreload.org/).
+
+Set `EmitHstsOnlyOverHttps = true` to emit the header only for HTTPS requests; the default (`false`) keeps the historical always-emit behaviour.
 
 - `max-age` — duration (seconds) the browser remembers to use HTTPS only
 - `includeSubDomains` — applies to all subdomains
@@ -115,6 +118,12 @@ microphone=(), midi=(), payment=(), picture-in-picture=(),
 publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(),
 web-share=(), xr-spatial-tracking=()
 ```
+
+The typed `PermissionsPolicyBuilder` covers the current Permissions-Policy registry — 45 features, including the newer
+`clipboard-read`/`clipboard-write`, `gamepad`, `window-management`, `identity-credentials-get`, `local-fonts`,
+`compute-pressure`, `storage-access`, `browsing-topics`, `keyboard-map`, `speaker-selection`, `otp-credentials`,
+`bluetooth`, `attribution-reporting` and the two `private-state-token-*` capabilities — while the Strict A+ preset keeps
+the conservative scanner-safe subset shown above.
 
 > Note: Tokens such as `identity-credentials-get`, `otp-credentials`, `publickey-credentials-create`, and `window-management` are intentionally omitted — security scanners (e.g. securityheaders.com) currently flag them as invalid.
 

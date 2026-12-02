@@ -44,7 +44,7 @@ Chrome is started headless with `--print-to-pdf`, a throwaway profile and `--no-
 ```powershell
 chrome.exe --headless=new --disable-gpu --disable-extensions --no-pdf-header-footer `
   --run-all-compositor-stages-before-draw --virtual-time-budget=20000 `
-  --user-data-dir=<temporary profile> --print-to-pdf=docs\SafeWebCore-Manual-1.9.0.pdf `
+  --user-data-dir=<temporary profile> --print-to-pdf=docs\SafeWebCore-Manual-1.10.0.pdf `
   file:///<repository>/docs/manual/build/manual.html
 ```
 

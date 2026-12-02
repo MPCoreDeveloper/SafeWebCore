@@ -62,5 +62,37 @@ public enum PermissionsFeature
     /// <summary><c>web-share</c> feature.</summary>
     WebShare,
     /// <summary><c>xr-spatial-tracking</c> feature.</summary>
-    XrSpatialTracking
+    XrSpatialTracking,
+    /// <summary><c>bluetooth</c> feature (Web Bluetooth).</summary>
+    Bluetooth,
+    /// <summary><c>browsing-topics</c> feature (Topics API).</summary>
+    BrowsingTopics,
+    /// <summary><c>clipboard-read</c> feature.</summary>
+    ClipboardRead,
+    /// <summary><c>clipboard-write</c> feature.</summary>
+    ClipboardWrite,
+    /// <summary><c>compute-pressure</c> feature.</summary>
+    ComputePressure,
+    /// <summary><c>gamepad</c> feature.</summary>
+    Gamepad,
+    /// <summary><c>identity-credentials-get</c> feature (FedCM).</summary>
+    IdentityCredentialsGet,
+    /// <summary><c>keyboard-map</c> feature (Keyboard Map API).</summary>
+    KeyboardMap,
+    /// <summary><c>local-fonts</c> feature (Local Font Access API).</summary>
+    LocalFonts,
+    /// <summary><c>otp-credentials</c> feature (WebOTP).</summary>
+    OtpCredentials,
+    /// <summary><c>speaker-selection</c> feature.</summary>
+    SpeakerSelection,
+    /// <summary><c>storage-access</c> feature (Storage Access API).</summary>
+    StorageAccess,
+    /// <summary><c>window-management</c> feature (Window Management API).</summary>
+    WindowManagement,
+    /// <summary><c>attribution-reporting</c> feature (Attribution Reporting API).</summary>
+    AttributionReporting,
+    /// <summary><c>private-state-token-issuance</c> feature (Private State Tokens).</summary>
+    PrivateStateTokenIssuance,
+    /// <summary><c>private-state-token-redemption</c> feature (Private State Tokens).</summary>
+    PrivateStateTokenRedemption
 }
