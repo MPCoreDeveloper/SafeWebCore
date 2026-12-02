@@ -18,6 +18,7 @@
     <Project Path="examples/MvcApp/MvcApp.csproj" />
     <Project Path="examples/ApiService/ApiService.csproj" />
     <Project Path="examples/FraudDetectionDemo/FraudDetectionDemo.csproj" />
+    <Project Path="examples/JwtBearerDemo/JwtBearerDemo.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj" />

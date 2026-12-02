@@ -10,7 +10,7 @@ and shows how **`SafeWebCore.JwtBearer`** fixes it.
 > — **Stephan van Rooij ([@svrooij](https://github.com/svrooij))**, issue #67991, July 2026
 
 The .NET team scheduled a fix for **.NET 12 Planning** only. This module gives you the
-behavior today, on .NET 10.
+behavior today, on **.NET 10 and .NET 11** — the demo multi-targets `net10.0;net11.0` and CI builds both.
 
 ## The faulty behavior (the bug)
 
@@ -43,27 +43,37 @@ classified as a **permanent misconfiguration** and:
 Transient failures (timeout, 5xx, DNS) only log a **Warning**, so a short identity-provider outage
 does not take the app down.
 
+## Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) **and** [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
+  The project multi-targets `net10.0;net11.0`; with only one SDK installed, select the target you have with `-f`.
+- No local identity provider is needed — the demo talks to the public Microsoft identity metadata endpoint.
+
+> [!NOTE]
+> Both target frameworks run the same guard code; only the runtime differs. Every CI build compiles and
+> tests `net10.0` **and** `net11.0`, so a regression on either one fails the pipeline.
+
 ## Run it yourself
 
 ```bash
 cd examples/JwtBearerDemo
 
 # FIXED mode (default): the app refuses to start because the authority 400s
-dotnet run
+dotnet run -f net11.0          # or: dotnet run -f net10.0
 
 # BROKEN mode: the stock behavior from issue #67991 - app starts, everything 401s silently
-dotnet run -- --broken
+dotnet run -f net11.0 -- --broken
 ```
 
 ### See the broken behavior first
 
-1. `dotnet run -- --broken` — the app starts and logs `Application started`.
+1. `dotnet run -f net11.0 -- --broken` — the app starts and logs `Application started`.
 2. Send the request from [`JwtBearerDemo.http`](JwtBearerDemo.http) (VS Code REST Client).  
    → **`401`**, and no `Error`/`Warning` in the console.
 
 ### Then apply the fix
 
-1. `dotnet run` (default, guard enabled).
+1. `dotnet run -f net11.0` (default, guard enabled).
 2. Startup hits the metadata endpoint, receives **HTTP 400**, and stops:
 
 ```text

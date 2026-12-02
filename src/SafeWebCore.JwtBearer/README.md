@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/SafeWebCore.JwtBearer.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.JwtBearer)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/SafeWebCore.JwtBearer.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.JwtBearer)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/quality_gate?project=MPCoreDeveloper_SafeWebCore)](https://sonarcloud.io/dashboard?id=MPCoreDeveloper_SafeWebCore)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
+[![.NET 10 & 11](https://img.shields.io/badge/.NET-10%20%7C%2011-512BD4?logo=dotnet)](https://dotnet.microsoft.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/MPCoreDeveloper/SafeWebCore/blob/master/LICENSE)
 
 **Current version:** 1.1.1
@@ -21,7 +21,7 @@ This module exists because of a real issue reported by **Stephan van Rooij**
 
 The .NET team only scheduled the fix for **.NET 12 Planning**
 ([milestone](https://github.com/dotnet/aspnetcore/issues/67991)). This module gives you the
-behavior today, on **.NET 10**, plus additional opt-in JWT hardening.
+behavior today, on **.NET 10 and .NET 11**, plus additional opt-in JWT hardening.
 
 ---
 

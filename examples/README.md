@@ -16,7 +16,8 @@ All examples reference the local source projects directly so you can run them st
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (or later)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) **and** [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0).
+- Every example multi-targets `net10.0;net11.0`, so both runtimes are needed for a full build; `dotnet run -f net11.0` runs the newer one on its own.
 
 ## Running an example
 
@@ -43,6 +44,8 @@ dotnet run
 ```
 
 Each example starts on `http://localhost:5000` by default (JwtBearerDemo uses `http://localhost:5120`). Open your browser or HTTP client and inspect the response headers in DevTools → Network to see the security headers in action.
+
+Pick a target framework with `-f` when both runtimes are not installed, for example `dotnet run -f net11.0`.
 
 > [!NOTE]
 > **JwtBearerDemo** is the reproduction of [dotnet/aspnetcore#67991](https://github.com/dotnet/aspnetcore/issues/67991)

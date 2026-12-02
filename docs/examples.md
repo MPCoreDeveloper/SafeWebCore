@@ -12,7 +12,7 @@ All examples are located in `/examples/` and reference the local `src/SafeWebCor
 
 ```bash
 cd examples/<ProjectName>
-dotnet run
+dotnet run -f net11.0        # or: dotnet run -f net10.0
 ```
 
 Then open `http://localhost:5000` in your browser and inspect the response headers using DevTools → Network → Response Headers.
@@ -144,6 +144,8 @@ CSP violations are logged to `csp-violations.jsonl` next to the binary.
 
 **Location:** `examples/JwtBearerDemo/`
 
+**Target frameworks:** `net10.0` + `net11.0` (run with `-f net11.0` or `-f net10.0`).
+
 ### What it demonstrates
 
 This example is the reproduction of **dotnet/aspnetcore#67991** (reported by Stephan van Rooij,
@@ -159,10 +161,11 @@ authority failure — or logs a loud `Error` when `FailFast = false`.
 
 ```bash
 cd examples/JwtBearerDemo
-dotnet run
+dotnet run -f net11.0        # or: dotnet run -f net10.0
+# BROKEN baseline: dotnet run -f net11.0 -- --broken
 ```
 
-Flip `const bool enableFix` in `Program.cs` to switch between the broken and the fixed behavior.
+Pass `--broken` to switch to the buggy baseline; the default run enables the startup guard.
 See `examples/JwtBearerDemo/README.md` for the full before/after walkthrough.
 
 

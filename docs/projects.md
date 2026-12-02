@@ -29,7 +29,9 @@ SafeWebCore/
 ├── examples/                     # Runnable sample apps (not packed)
 │   ├── MinimalApi/
 │   ├── MvcApp/
-│   └── ApiService/
+│   ├── ApiService/
+│   ├── FraudDetectionDemo/
+│   └── JwtBearerDemo/
 ├── benchmarks/                   # BenchmarkDotNet suites (not packed)
 │   └── SafeWebCore.Benchmarks/
 ├── docs/                         # Product + contributor documentation
@@ -44,7 +46,6 @@ SafeWebCore/
 | SafeWebCore | `src/SafeWebCore/SafeWebCore.csproj` |
 | SafeWebCore.FraudDetection | `src/SafeWebCore.FraudDetection/SafeWebCore.FraudDetection.csproj` |
 | SafeWebCore.JwtBearer | `src/SafeWebCore.JwtBearer/SafeWebCore.JwtBearer.csproj` |
-
 | SafeWebCore.Analyzers | `src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj` |
 | SafeWebCore.Testing | `src/SafeWebCore.Testing/SafeWebCore.Testing.csproj` |
 | SafeWebCore.Tests | `tests/SafeWebCore.Tests/SafeWebCore.Tests.csproj` |
@@ -53,16 +54,11 @@ SafeWebCore/
 | SafeWebCore.Analyzers.Tests | `tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj` |
 | SafeWebCore.Testing.Tests | `tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj` |
 | SafeWebCore.Benchmarks | `benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj` |
-
-### Projects **not** in the solution (still buildable standalone)
-
-| Project | Path | Notes |
-|---------|------|-------|
-| SafeWebCore.FraudDetection.Tests | `tests/SafeWebCore.FraudDetection.Tests/` | Should be added for contributor hygiene |
-| SafeWebCore.Benchmarks | `benchmarks/SafeWebCore.Benchmarks/` | Optional performance project |
-| ApiService | `examples/ApiService/` | Sample only |
-| MinimalApi | `examples/MinimalApi/` | Sample only |
-| MvcApp | `examples/MvcApp/` | Sample only |
+| MinimalApi | `examples/MinimalApi/MinimalApi.csproj` |
+| MvcApp | `examples/MvcApp/MvcApp.csproj` |
+| ApiService | `examples/ApiService/ApiService.csproj` |
+| FraudDetectionDemo | `examples/FraudDetectionDemo/FraudDetectionDemo.csproj` |
+| JwtBearerDemo | `examples/JwtBearerDemo/JwtBearerDemo.csproj` |
 
 ---
 
@@ -440,7 +436,17 @@ All examples:
 
 # Benchmark project (`benchmarks/`)
 
-## 10. SafeWebCore.Benchmarks
+## 10. JwtBearerDemo
+
+| Attribute | Value |
+|-----------|--------|
+| **Path** | `examples/JwtBearerDemo/` |
+| **RootNamespace** | `SafeWebCore.Examples.JwtBearerDemo` |
+| **TFM** | `net10.0` + `net11.0` |
+| **Demonstrates** | The misspelled JWT authority from [dotnet/aspnetcore#67991](https://github.com/dotnet/aspnetcore/issues/67991): `--broken` reproduces the silent 401, the default run shows the `SafeWebCore.JwtBearer` fail-fast guard |
+| **Run** | `dotnet run -f net11.0` (or `-f net10.0`); `dotnet run -f net11.0 -- --broken` for the buggy baseline |
+
+## 11. SafeWebCore.Benchmarks
 
 | Attribute | Value |
 |-----------|--------|
