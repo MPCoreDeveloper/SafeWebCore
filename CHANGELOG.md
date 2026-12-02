@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+### Changed
+
+### Fixed
+
+## [1.10.0] — 2026-12-02
+
+### Added
 - **`SafeWebCore` 1.10.0 — Permissions-Policy coverage and HTTPS-only HSTS** — `PermissionsFeature` now covers the current Permissions-Policy registry with 16 additive values (`bluetooth`, `browsing-topics`, `clipboard-read`, `clipboard-write`, `compute-pressure`, `gamepad`, `identity-credentials-get`, `keyboard-map`, `local-fonts`, `otp-credentials`, `speaker-selection`, `storage-access`, `window-management`, `attribution-reporting` and the two `private-state-token-*` capabilities), so the typed `PermissionsPolicyBuilder` can express them all instead of falling back to a raw string. The new opt-in `NetSecureHeadersOptions.EmitHstsOnlyOverHttps` (default `false`) suppresses `Strict-Transport-Security` on plain-HTTP requests while keeping the historical always-emit behaviour by default. Both changes are additive: existing enum values, defaults, presets and configuration paths are unchanged, and `PublicAPI.Unshipped.txt` records the new surface.
 - **`SafeWebCore.Analyzers` SWC010** — warns when `CoepValue` requires CORP while `EnableCorp` is explicitly disabled (or `CorpValue` cleared): the page then blocks cross-origin subresources that do not send a CORP header. The rule ships with positive/negative tests and an updated `AnalyzerReleases.Unshipped.md`; the analyzer package moves to `1.0.0-preview.7`.
 - **`SafeWebCore.Analyzers` unit tests and two new rules (SWC005/SWC006)** — a new `tests/SafeWebCore.Analyzers.Tests` project (xUnit v3 on the Microsoft.Testing.Platform runner, both `net10.0` and `net11.0`) covers SWC001–SWC006 with positive and negative cases, run against an in-memory Roslyn compilation so no production code is involved. Two new advisory rules ship: **SWC005** warns when `HstsValue` sets a `max-age` below one year (31536000 seconds), and **SWC006** warns when CSP `object-src` is set to a permissive value instead of `'none'`.
@@ -350,7 +358,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Server header removal
 - Comprehensive documentation and test suite
 
-[Unreleased]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.9.0...v1.10.0
 [1.8.1]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.6.0...v1.7.0
