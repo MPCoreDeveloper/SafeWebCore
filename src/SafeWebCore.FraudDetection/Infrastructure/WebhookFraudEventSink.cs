@@ -38,9 +38,12 @@ public sealed class WebhookFraudEventSink : IFraudEventSink
         ArgumentException.ThrowIfNullOrWhiteSpace(httpClientName);
         ArgumentException.ThrowIfNullOrWhiteSpace(webhookUrl);
 
-        if (!Uri.TryCreate(webhookUrl, UriKind.Absolute, out _))
+        // On Unix a rooted path such as "/relative/path" parses as an absolute file:// URI, so the
+        // scheme has to be checked too: a webhook can only ever be an absolute http(s) endpoint.
+        if (!Uri.TryCreate(webhookUrl, UriKind.Absolute, out var webhookUri)
+            || (webhookUri.Scheme != Uri.UriSchemeHttp && webhookUri.Scheme != Uri.UriSchemeHttps))
         {
-            throw new ArgumentException("Webhook URL must be an absolute URI.", nameof(webhookUrl));
+            throw new ArgumentException("Webhook URL must be an absolute http(s) URI.", nameof(webhookUrl));
         }
 
         _httpClientFactory = httpClientFactory;

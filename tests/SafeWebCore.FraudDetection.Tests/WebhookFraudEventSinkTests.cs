@@ -152,6 +152,30 @@ public sealed class WebhookFraudEventSinkTests
     }
 
     [Fact]
+    public void ConstructorRejectsNonHttpScheme()
+    {
+        var exception = Assert.Throws<ArgumentException>(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "client", "file:///etc/passwd");
+        });
+
+        Assert.Contains("absolute", exception.Message);
+    }
+
+    [Fact]
+    public void ConstructorAcceptsPlainHttpAbsoluteUrl()
+    {
+        var exception = Record.Exception(() =>
+        {
+            _ = new WebhookFraudEventSink(
+                new TestHttpClientFactory(new RecordingHandler(), "client"), "client", "http://hooks.example.com/fraud");
+        });
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
     public void OnFraudEventIgnoresNull()
     {
         var sink = new WebhookFraudEventSink(

@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `SafeWebCore.Testing` **1.0.0-preview.8** — `AssertHeaderValue`, `AssertHasNoHeader` and `AssertCspDirective` plus the `AssertHeaderExists` content-header fix and the test suite; still preview.
 
 ### Fixed
+- **`WebhookFraudEventSink` now requires an absolute http(s) URL** — on Unix a rooted path such as `/relative/path` parses as an absolute `file://` URI, so the previous absolute-only check accepted it while the same input was rejected on Windows. The constructor now also requires the `http`/`https` scheme, which makes the validation platform-independent and rules out a webhook to a `file:` endpoint. A `file:///etc/passwd` test and a plain-`http` acceptance test pin both sides.
 - **`SafeWebCore.Testing.AssertHeaderExists` threw instead of asserting for content headers** — it used `HttpResponseMessage.Headers.Contains(name)`, which throws `InvalidOperationException` (*"Misused header name"*) for a content-only header such as `Content-Type`, so the documented content-header support was unreachable. It now uses `TryGetValues` on the response and content collections, so a content header is reported as present/absent instead of crashing the consumer's test.
 
 ### Build & CI
@@ -244,6 +245,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New feature highlights added to PackageReleaseNotes in the .csproj.
 
 ### Fixed
+- **`WebhookFraudEventSink` now requires an absolute http(s) URL** — on Unix a rooted path such as `/relative/path` parses as an absolute `file://` URI, so the previous absolute-only check accepted it while the same input was rejected on Windows. The constructor now also requires the `http`/`https` scheme, which makes the validation platform-independent and rules out a webhook to a `file:` endpoint. A `file:///etc/passwd` test and a plain-`http` acceptance test pin both sides.
 - Eliminated "invalid directive" warnings reported by securityheaders.com for Permissions-Policy when using Strict A+ presets.
 - Ensured `X-Powered-By` is removed by default when using `AddNetSecureHeadersStrictAPlus()` and related preset helpers.
 
