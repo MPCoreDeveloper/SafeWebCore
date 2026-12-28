@@ -1,0 +1,29 @@
+﻿#nullable enable
+const SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.DefaultSectionName = "SafeWebCore:RequestBlocking:Redis" -> string!
+SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisBanStoreOptionsValidator
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisBanStoreOptionsValidator.RedisBanStoreOptionsValidator() -> void
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisBanStoreOptionsValidator.Validate(string? name, SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions! options) -> Microsoft.Extensions.Options.ValidateOptionsResult!
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore.Ban(System.Net.IPAddress! ipAddress, System.TimeSpan duration) -> void
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore.IsBanned(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore.RecordSuspiciousHit(System.Net.IPAddress! ipAddress, int threshold, System.TimeSpan window, System.TimeSpan banDuration) -> bool
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore.RedisIpBanStore(StackExchange.Redis.IConnectionMultiplexer! connection, Microsoft.Extensions.Options.IOptions<SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions!>! options, System.TimeProvider! timeProvider, Microsoft.Extensions.Logging.ILogger<SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore!>? logger = null) -> void
+SafeWebCore.RequestBlocking.Redis.Infrastructure.RedisIpBanStore.Unban(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.Database.get -> int?
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.Database.set -> void
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.FailOpen.get -> bool
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.FailOpen.set -> void
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.KeyPrefix.get -> string!
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.KeyPrefix.set -> void
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.LocalCacheDuration.get -> System.TimeSpan
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.LocalCacheDuration.set -> void
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.MaxCachedAddresses.get -> int
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.MaxCachedAddresses.set -> void
+SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions.RedisBanStoreOptions() -> void
+static SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions.AddSafeWebCoreRequestBlockingRedisStore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions.AddSafeWebCoreRequestBlockingRedisStore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName = "SafeWebCore:RequestBlocking:Redis") -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions.AddSafeWebCoreRequestBlockingRedisStore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! redisConfiguration) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions.AddSafeWebCoreRequestBlockingRedisStore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! redisConfiguration, System.Action<SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Redis.Extensions.RedisBanStoreServiceCollectionExtensions.AddSafeWebCoreRequestBlockingRedisStore(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<SafeWebCore.RequestBlocking.Redis.Options.RedisBanStoreOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

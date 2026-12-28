@@ -48,6 +48,7 @@ jobs:
           dotnet pack src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
           dotnet pack src/SafeWebCore.Testing/SafeWebCore.Testing.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
           dotnet pack src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
+          dotnet pack src/SafeWebCore.RequestBlocking.Redis/SafeWebCore.RequestBlocking.Redis.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
           dotnet pack src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj -c ${{ env.Configuration }} --no-build -o artifacts/nupkg
 
       - name: Smoke-test the packed packages

@@ -6,6 +6,7 @@
     <Project Path="src/SafeWebCore.Testing/SafeWebCore.Testing.csproj" />
     <Project Path="src/SafeWebCore.JwtBearer/SafeWebCore.JwtBearer.csproj" />
     <Project Path="src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj" />
+    <Project Path="src/SafeWebCore.RequestBlocking.Redis/SafeWebCore.RequestBlocking.Redis.csproj" />
     <Project Path="src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj" />
   </Folder>
   <Folder Name="/tests/">
@@ -15,6 +16,7 @@
     <Project Path="tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj" />
     <Project Path="tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj" />
     <Project Path="tests/SafeWebCore.RequestBlocking.Tests/SafeWebCore.RequestBlocking.Tests.csproj" />
+    <Project Path="tests/SafeWebCore.RequestBlocking.Redis.Tests/SafeWebCore.RequestBlocking.Redis.Tests.csproj" />
     <Project Path="tests/SafeWebCore.FraudDetection.RequestBlocking.Tests/SafeWebCore.FraudDetection.RequestBlocking.Tests.csproj" />
   </Folder>
   <Folder Name="/examples/">

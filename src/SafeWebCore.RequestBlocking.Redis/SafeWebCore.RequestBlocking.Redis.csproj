@@ -1,0 +1,90 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Multi-targeting: net10.0 keeps the shipped baseline, net11.0 the same API on .NET 11. -->
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>SafeWebCore.RequestBlocking.Redis</RootNamespace>
+  </PropertyGroup>
+
+  <!-- NuGet Package Metadata -->
+  <PropertyGroup>
+    <PackageId>SafeWebCore.RequestBlocking.Redis</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>MPCoreDeveloper</Authors>
+    <Company>Posseth Software</Company>
+    <Product>SafeWebCore.RequestBlocking.Redis</Product>
+    <Description>
+      Redis IIpBanStore for SafeWebCore.RequestBlocking. Shares bans and auto-ban counters across every
+      instance and every site in a cluster: when site A blocks (or auto-bans) an address, site B sees the
+      same key and rejects the next request. A short local cache keeps the hot path off Redis.
+    </Description>
+    <PackageTags>redis;ban;blocking;cluster;waf;security;aspnetcore;safeweb</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/MPCoreDeveloper/SafeWebCore</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/MPCoreDeveloper/SafeWebCore</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReleaseNotes>
+## v1.0.0 — First release
+
+**Additive and opt-in** — a new companion package; nothing in `SafeWebCore.RequestBlocking` or the other packages changes.
+
+- `RedisIpBanStore` implements `IIpBanStore` on Redis, so bans and the auto-ban hit counter are shared by every instance and every site in the cluster.
+- One shared key space (`safewebcore:blocking:` by default): a ban issued on site A rejects the same address on site B.
+- A configurable local cache (2 seconds by default) keeps the per-request path off Redis; set it to zero for immediate consistency.
+- Atomic hit counting with `INCR` + `PEXPIRE` in one Lua script, plain `SET` with a TTL for the ban key.
+
+See CHANGELOG.md and docs/ for full details.
+    </PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SafeWebCore.RequestBlocking\SafeWebCore.RequestBlocking.csproj" />
+    <PackageReference Include="StackExchange.Redis" Version="3.6.0" />
+  </ItemGroup>
+
+  <!-- SourceLink for deterministic builds (parity with the other packages) -->
+  <PropertyGroup>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Public API surface tracking for backward compatibility (additive, build-time only) -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+    <InternalsVisibleTo Include="SafeWebCore.RequestBlocking.Redis.Tests" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <GeneratePublicApiFiles>true</GeneratePublicApiFiles>
+    <WarningsAsErrors>$(WarningsAsErrors);RS0037</WarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);RS0016;RS0017</WarningsNotAsErrors>
+    <NoWarn>$(NoWarn);RS0027</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\icon.png" Link="icon.png">
+      <PackagePath>\</PackagePath>
+      <Pack>true</Pack>
+    </None>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

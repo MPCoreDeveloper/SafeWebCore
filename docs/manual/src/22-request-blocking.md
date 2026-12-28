@@ -422,6 +422,34 @@ default detector options require configuration (for example the pen-test e-mail 
 bridge bans the address, the next request is a `403` with `X-SafeWebCore-Blocked: AutoBan`, and `/demo/unban` releases
 it again.
 
+### One ban list for the whole cluster (Redis)
+
+The default `InMemoryIpBanStore` is per process, so every instance and every site learns about an attacker on its own.
+`SafeWebCore.RequestBlocking.Redis` moves the store into Redis and gives the cluster one shared decision:
+
+```csharp
+builder.Services.AddSafeWebCoreRequestBlocking(o =>
+{
+    o.AllowOnlyNetherlands();
+    o.AutoBan.Enabled = true;
+    o.AutoBan.Threshold = 10;
+});
+
+builder.Services.AddSafeWebCoreRequestBlockingRedisStore("redis.internal:6379,abortConnect=false");
+```
+
+| Time | Site A | Site B | Redis |
+| --- | --- | --- | --- |
+| T+0 | scanner is blocked | — | `hits:{ip}` = 1 |
+| T+30s | ten hits reached | — | `ban:{ip}` (1 hour), hits deleted |
+| T+31s | `403`, reason `AutoBan` | **`403`, reason `AutoBan`** | `ban:{ip}` exists |
+
+Both keys carry a TTL and the counter is incremented with `INCR` + `PEXPIRE` in one Lua script, so instances cannot
+create a counter without an expiry. Every site must use the same `KeyPrefix` and `Database`; a per-environment prefix
+(`safewebcore:blocking:staging:`) keeps staging bans out of production. `LocalCacheDuration` (two seconds by default)
+decides how quickly a ban from another site is seen; `FailOpen` (default `true`) keeps the site serving when Redis is
+unreachable, with one throttled warning instead of an exception per request.
+
 ## Limits, and the order to work in
 
 - **The edge first.** Country and ASN rules in Cloudflare, Azure Front Door or your hoster's firewall stop traffic

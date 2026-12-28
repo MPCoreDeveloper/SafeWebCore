@@ -18,6 +18,7 @@ SafeWebCore/
 │   ├── SafeWebCore.FraudDetection/  # Optional fraud module (NuGet candidate)
 │   ├── SafeWebCore.JwtBearer/    # Optional JWT authority validation + hardening module (NuGet)
 │   ├── SafeWebCore.RequestBlocking/  # Optional request blocking: country/IP/UA/path rules + auto-ban (NuGet)
+│   ├── SafeWebCore.RequestBlocking.Redis/  # Redis IIpBanStore: shared bans and counters across sites (NuGet)
 │   ├── SafeWebCore.FraudDetection.RequestBlocking/  # Bridge: a fraud verdict bans the address in IIpBanStore (NuGet)
 
 │   ├── SafeWebCore.Analyzers/    # Roslyn analyzers (NuGet preview candidate)
@@ -29,6 +30,7 @@ SafeWebCore/
 │   ├── SafeWebCore.Analyzers.Tests/
 │   ├── SafeWebCore.Testing.Tests/
 │   ├── SafeWebCore.RequestBlocking.Tests/
+│   ├── SafeWebCore.RequestBlocking.Redis.Tests/
 │   └── SafeWebCore.FraudDetection.RequestBlocking.Tests/
 ├── examples/                     # Runnable sample apps (not packed)
 │   ├── MinimalApi/
@@ -52,6 +54,7 @@ SafeWebCore/
 | SafeWebCore.FraudDetection | `src/SafeWebCore.FraudDetection/SafeWebCore.FraudDetection.csproj` |
 | SafeWebCore.JwtBearer | `src/SafeWebCore.JwtBearer/SafeWebCore.JwtBearer.csproj` |
 | SafeWebCore.RequestBlocking | `src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj` |
+| SafeWebCore.RequestBlocking.Redis | `src/SafeWebCore.RequestBlocking.Redis/SafeWebCore.RequestBlocking.Redis.csproj` |
 | SafeWebCore.FraudDetection.RequestBlocking | `src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj` |
 | SafeWebCore.Analyzers | `src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj` |
 | SafeWebCore.Testing | `src/SafeWebCore.Testing/SafeWebCore.Testing.csproj` |
@@ -61,6 +64,7 @@ SafeWebCore/
 | SafeWebCore.Analyzers.Tests | `tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj` |
 | SafeWebCore.Testing.Tests | `tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj` |
 | SafeWebCore.RequestBlocking.Tests | `tests/SafeWebCore.RequestBlocking.Tests/SafeWebCore.RequestBlocking.Tests.csproj` |
+| SafeWebCore.RequestBlocking.Redis.Tests | `tests/SafeWebCore.RequestBlocking.Redis.Tests/SafeWebCore.RequestBlocking.Redis.Tests.csproj` |
 | SafeWebCore.FraudDetection.RequestBlocking.Tests | `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests/SafeWebCore.FraudDetection.RequestBlocking.Tests.csproj` |
 | SafeWebCore.Benchmarks | `benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj` |
 | MinimalApi | `examples/MinimalApi/MinimalApi.csproj` |
@@ -397,6 +401,33 @@ comes from the event fingerprint when present, otherwise from the current HTTP r
 - `src/SafeWebCore.FraudDetection.RequestBlocking/README.md` (packaged README)
 - Covered by `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests` (35 tests per target framework)
 - End-to-end demo: `examples/RequestBlockingDemo`
+
+---
+
+## 4d. SafeWebCore.RequestBlocking.Redis (new, Unreleased)
+
+| Attribute | Value |
+|-----------|--------|
+| **Path** | `src/SafeWebCore.RequestBlocking.Redis/` |
+| **TFM** | `net10.0` + `net11.0` |
+| **Package** | `SafeWebCore.RequestBlocking.Redis` `1.0.0` (new companion package) |
+| **Dependencies** | `SafeWebCore.RequestBlocking`, `StackExchange.Redis` 3.6.0, `Microsoft.AspNetCore.App` |
+
+### Purpose
+
+Implements `IIpBanStore` on Redis so bans and the auto-ban hit counter are shared by every instance and every site in a
+cluster: site B rejects an address that site A banned. Two keys per address with a TTL, an atomic `INCR` + `PEXPIRE`
+Lua script for the counter, a configurable local decision cache and fail-open behavior for Redis outages.
+
+### Registration
+
+`AddSafeWebCoreRequestBlockingRedisStore()` (existing `IConnectionMultiplexer`), `(redisConfiguration)`, `(configure)`,
+`(configuration)` — section `SafeWebCore:RequestBlocking:Redis`. Every overload replaces the previously registered store.
+
+### Documentation
+
+- `src/SafeWebCore.RequestBlocking.Redis/README.md` (packaged README)
+- Covered by `tests/SafeWebCore.RequestBlocking.Redis.Tests` (32 tests per target framework)
 
 ---
 

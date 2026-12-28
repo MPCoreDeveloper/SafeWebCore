@@ -461,7 +461,13 @@ app.UseSafeWebCoreRequestBlocking();   // first in the pipeline, after UseForwar
 - 🧑‍💻 browsers get an optional self-contained page, API calls and scripts get only the status code
 - 🔁 opt-in auto-ban for repeat offenders, replaceable `IIpBanStore` for multi-instance setups
 - 🔒 header-based country/client-IP resolution only from `TrustedProxyIpRanges` (spoof-proof)
+- 🔗 **cluster-wide bans** — `SafeWebCore.RequestBlocking.Redis` shares the ban list and the auto-ban counter over your sites and instances, so site B rejects what site A banned
 - 📣 `IBlockedRequestSink` events for SIEM/mail/webhooks, metrics, fail-fast validation
+
+```csharp
+// One ban list for the whole cluster: site B rejects what site A banned.
+builder.Services.AddSafeWebCoreRequestBlockingRedisStore("redis.internal:6379,abortConnect=false");
+```
 
 Full API, options and defaults: **[`src/SafeWebCore.RequestBlocking/README.md`](src/SafeWebCore.RequestBlocking/README.md)** ·
 Incident playbook (edge first, then app): **[`docs/recipes/block-attackers.md`](docs/recipes/block-attackers.md)** ·

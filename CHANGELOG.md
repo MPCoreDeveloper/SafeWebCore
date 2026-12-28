@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`SafeWebCore.RequestBlocking.Redis` 1.0.0 — one ban list for the whole cluster.** New companion package that implements `IIpBanStore` on Redis, so bans and the auto-ban hit counter are shared by every instance **and every site**: when site A blocks or auto-bans an address, site B reads the same key and rejects the next request instead of detecting the attacker again. Two small keys per address (`{prefix}ban:{ip}`, `{prefix}hits:{ip}`) with a TTL, the counter incremented with `INCR` + `PEXPIRE` in one Lua script, and a configurable local decision cache (`LocalCacheDuration`, two seconds by default) that keeps the per-request path off Redis. `FailOpen` (default `true`) isolates Redis outages — one throttled warning per 30 seconds instead of an exception per request — while `FailOpen = false` lets the failure surface. Registration: `AddSafeWebCoreRequestBlockingRedisStore()` (existing `IConnectionMultiplexer`), `(redisConfiguration)`, `(configure)`, `(configuration)`; every overload replaces whatever store was registered before. Covered by `tests/SafeWebCore.RequestBlocking.Redis.Tests` (32 tests per target framework), including the site-A-bans-site-B scenarios. **Not yet released.**
+
 ## [1.11.0] — 2026-12-28
 
 ### Added

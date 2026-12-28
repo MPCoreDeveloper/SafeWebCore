@@ -166,6 +166,32 @@ Add `o.ResponseBody = "Access denied ({reason}). Reference: {requestId}.";` if y
 page accepts `{reason}`, `{statusCode}`, `{requestId}`, `{ipAddress}`, `{country}` and `{path}`; values are HTML-encoded
 and the page is sent with `Cache-Control: no-store`.
 
+### One ban list for all your sites (Redis)
+
+With several sites or several instances, the default per-process store means every site has to detect the attacker
+itself. `SafeWebCore.RequestBlocking.Redis` moves the store into Redis, so site B rejects an address that site A banned:
+
+```csharp
+builder.Services.AddSafeWebCoreRequestBlocking(o =>
+{
+    o.AllowOnlyNetherlands();
+    o.AutoBan.Enabled = true;
+    o.AutoBan.Threshold = 10;
+});
+
+// Same prefix and database on every site; the connection string is enough.
+builder.Services.AddSafeWebCoreRequestBlockingRedisStore("redis.internal:6379,abortConnect=false");
+```
+
+The auto-ban hit counter is shared too, so noise against site A counts towards the threshold on site B. A two-second
+local cache keeps the per-request path off Redis; a ban from another site is visible within that window. `FailOpen`
+(default `true`) means an unreachable Redis never takes your site down — it logs one warning per 30 seconds instead.
+
+```bash
+# What is currently banned across the cluster?
+redis-cli --scan --pattern 'safewebcore:blocking:ban:*' | head
+```
+
 ### Never lock yourself out
 
 Before you enable an allow-list:
