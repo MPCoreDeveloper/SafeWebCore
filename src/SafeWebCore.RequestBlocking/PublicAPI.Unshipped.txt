@@ -1,0 +1,157 @@
+﻿#nullable enable
+const SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.MeterName = "SafeWebCore.RequestBlocking" -> string!
+const SafeWebCore.RequestBlocking.Middleware.RequestBlockingMiddleware.BlockedReasonHeaderName = "X-SafeWebCore-Blocked" -> string!
+const SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.DefaultSectionName = "SafeWebCore:RequestBlocking" -> string!
+SafeWebCore.RequestBlocking.Abstractions.IBlockedRequestSink
+SafeWebCore.RequestBlocking.Abstractions.IBlockedRequestSink.OnBlockedRequest(SafeWebCore.RequestBlocking.Models.BlockedRequestEvent! blockedRequest) -> void
+SafeWebCore.RequestBlocking.Abstractions.IClientCountryResolver
+SafeWebCore.RequestBlocking.Abstractions.IClientCountryResolver.GetCountryCode(System.Net.IPAddress! ipAddress) -> string?
+SafeWebCore.RequestBlocking.Abstractions.IIpBanStore
+SafeWebCore.RequestBlocking.Abstractions.IIpBanStore.Ban(System.Net.IPAddress! ipAddress, System.TimeSpan duration) -> void
+SafeWebCore.RequestBlocking.Abstractions.IIpBanStore.IsBanned(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Abstractions.IIpBanStore.RecordSuspiciousHit(System.Net.IPAddress! ipAddress, int threshold, System.TimeSpan window, System.TimeSpan banDuration) -> bool
+SafeWebCore.RequestBlocking.Abstractions.IIpBanStore.Unban(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Attributes.SkipRequestBlockingAttribute
+SafeWebCore.RequestBlocking.Attributes.SkipRequestBlockingAttribute.SkipRequestBlockingAttribute() -> void
+SafeWebCore.RequestBlocking.Extensions.RequestBlockingApplicationBuilderExtensions
+SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions
+SafeWebCore.RequestBlocking.Infrastructure.BlockedRequestDispatcher
+SafeWebCore.RequestBlocking.Infrastructure.BlockedRequestDispatcher.BlockedRequestDispatcher(System.Collections.Generic.IEnumerable<SafeWebCore.RequestBlocking.Abstractions.IBlockedRequestSink!>! sinks, SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics! metrics) -> void
+SafeWebCore.RequestBlocking.Infrastructure.BlockedRequestDispatcher.Dispatch(SafeWebCore.RequestBlocking.Models.BlockedRequestEvent! blockedRequest) -> void
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.Ban(System.Net.IPAddress! ipAddress, System.TimeSpan duration) -> void
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.InMemoryIpBanStore() -> void
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.InMemoryIpBanStore(System.TimeProvider! timeProvider) -> void
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.InMemoryIpBanStore(System.TimeProvider! timeProvider, int maxTrackedIpAddresses) -> void
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.IsBanned(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.RecordSuspiciousHit(System.Net.IPAddress! ipAddress, int threshold, System.TimeSpan window, System.TimeSpan banDuration) -> bool
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.TrackedAddressCount.get -> int
+SafeWebCore.RequestBlocking.Infrastructure.InMemoryIpBanStore.Unban(System.Net.IPAddress! ipAddress) -> bool
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.AutoBans.get -> System.Diagnostics.Metrics.Counter<long>!
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.BlockedRequests.get -> System.Diagnostics.Metrics.Counter<long>!
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.Meter.get -> System.Diagnostics.Metrics.Meter!
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.RequestBlockingMetrics() -> void
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics.SinkFailures.get -> System.Diagnostics.Metrics.Counter<long>!
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingOptionsValidator
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingOptionsValidator.RequestBlockingOptionsValidator() -> void
+SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingOptionsValidator.Validate(string? name, SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options) -> Microsoft.Extensions.Options.ValidateOptionsResult!
+SafeWebCore.RequestBlocking.Middleware.RequestBlockingMiddleware
+SafeWebCore.RequestBlocking.Middleware.RequestBlockingMiddleware.InvokeAsync(Microsoft.AspNetCore.Http.HttpContext! context) -> System.Threading.Tasks.Task!
+SafeWebCore.RequestBlocking.Middleware.RequestBlockingMiddleware.RequestBlockingMiddleware(Microsoft.AspNetCore.Http.RequestDelegate! next, Microsoft.Extensions.Options.IOptionsMonitor<SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!>! options, SafeWebCore.RequestBlocking.Abstractions.IClientCountryResolver! countryResolver, SafeWebCore.RequestBlocking.Abstractions.IIpBanStore! banStore, SafeWebCore.RequestBlocking.Infrastructure.BlockedRequestDispatcher! dispatcher, SafeWebCore.RequestBlocking.Infrastructure.RequestBlockingMetrics! metrics, System.TimeProvider! timeProvider) -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.BlockedRequestEvent() -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.CountryCode.get -> string?
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.CountryCode.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.IpAddress.get -> string?
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.IpAddress.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Method.get -> string!
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Method.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Path.get -> string!
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Path.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Reason.get -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Reason.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Timestamp.get -> System.DateTimeOffset
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.Timestamp.init -> void
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.UserAgent.get -> string?
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.UserAgent.init -> void
+SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.AutoBan = 6 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.Country = 3 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.IpAddress = 1 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.IpRange = 2 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.None = 0 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.Path = 5 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Models.BlockReason.UserAgent = 4 -> SafeWebCore.RequestBlocking.Models.BlockReason
+SafeWebCore.RequestBlocking.Options.AutoBanOptions
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.AutoBanOptions() -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.BanDuration.get -> System.TimeSpan
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.BanDuration.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.CountBlockedRequests.get -> bool
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.CountBlockedRequests.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.CountSuspiciousStatusCodes.get -> bool
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.CountSuspiciousStatusCodes.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Enabled.get -> bool
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Enabled.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.SuspiciousStatusCodes.get -> System.Collections.Generic.List<int>!
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.SuspiciousStatusCodes.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Threshold.get -> int
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Threshold.set -> void
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Window.get -> System.TimeSpan
+SafeWebCore.RequestBlocking.Options.AutoBanOptions.Window.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedCountries.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedCountries.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedIpAddresses.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedIpAddresses.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedIpRanges.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AllowedIpRanges.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AutoBan.get -> SafeWebCore.RequestBlocking.Options.AutoBanOptions!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.AutoBan.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedCountries.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedCountries.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedIpAddresses.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedIpAddresses.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedIpRanges.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedIpRanges.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedPathPatterns.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedPathPatterns.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedUserAgentTokens.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockedUserAgentTokens.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockUnknownCountry.get -> bool
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.BlockUnknownCountry.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ClientIpHeaderName.get -> string!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ClientIpHeaderName.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.CountryHeaderName.get -> string!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.CountryHeaderName.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.EmitBlockReasonHeader.get -> bool
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.EmitBlockReasonHeader.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.Enabled.get -> bool
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.Enabled.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ExcludedPaths.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ExcludedPaths.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.LogBlockedRequests.get -> bool
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.LogBlockedRequests.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.RequestBlockingOptions() -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ResponseBody.get -> string?
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.ResponseBody.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.StatusCode.get -> int
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.StatusCode.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.TrustedProxyIpRanges.get -> System.Collections.Generic.List<string!>!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.TrustedProxyIpRanges.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions
+SafeWebCore.RequestBlocking.Presets.CountryPresets
+static readonly SafeWebCore.RequestBlocking.Presets.CountryPresets.Benelux -> string![]!
+static readonly SafeWebCore.RequestBlocking.Presets.CountryPresets.EuropeanEconomicArea -> string![]!
+static readonly SafeWebCore.RequestBlocking.Presets.CountryPresets.EuropeanUnion -> string![]!
+static readonly SafeWebCore.RequestBlocking.Presets.CountryPresets.Netherlands -> string![]!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingApplicationBuilderExtensions.UseSafeWebCoreRequestBlocking(this Microsoft.AspNetCore.Builder.IApplicationBuilder! app) -> Microsoft.AspNetCore.Builder.IApplicationBuilder!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions.AddBlockedRequestSink<TSink>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions.AddSafeWebCoreRequestBlocking(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions.AddSafeWebCoreRequestBlocking(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName = "SafeWebCore:RequestBlocking") -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions.AddSafeWebCoreRequestBlocking(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Extensions.RequestBlockingServiceCollectionExtensions.AddSafeWebCoreRequestBlockingCountryResolver<TResolver>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowIpAddresses(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! ipAddresses) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowIpRanges(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! cidrRanges) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowOnlyBenelux(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowOnlyCountries(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! countryCodes) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowOnlyEuropeanUnion(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.AllowOnlyNetherlands(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.BlockCountries(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! countryCodes) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.BlockIpAddresses(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! ipAddresses) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.BlockIpRanges(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! cidrRanges) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.BlockPaths(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! patterns) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.BlockUserAgentTokens(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! tokens) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.ExcludePaths(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, params string![]! pathPrefixes) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.UseClientIpHeader(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, string! headerName, params string![]! trustedProxyRanges) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.UseCountryHeader(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, string! headerName, params string![]! trustedProxyRanges) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.IsBrowserRequest.get -> bool
+SafeWebCore.RequestBlocking.Models.BlockedRequestEvent.IsBrowserRequest.init -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.HtmlContentType.get -> string!
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.HtmlContentType.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.HtmlPageBody.get -> string?
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.HtmlPageBody.set -> void
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.UseHtmlPageForBrowsers.get -> bool
+SafeWebCore.RequestBlocking.Options.RequestBlockingOptions.UseHtmlPageForBrowsers.set -> void
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.UseBlockedHtmlPage(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, string! title, string! message, string? contactUrl = null) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
+static SafeWebCore.RequestBlocking.Options.RequestBlockingOptionsExtensions.UseBlockedHtmlPageFromFile(this SafeWebCore.RequestBlocking.Options.RequestBlockingOptions! options, string! path) -> SafeWebCore.RequestBlocking.Options.RequestBlockingOptions!
