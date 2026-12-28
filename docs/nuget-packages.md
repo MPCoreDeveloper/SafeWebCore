@@ -15,11 +15,11 @@ This document describes every packable project: identity, contents, publish stat
 
 | PackageId | csproj version | nuget.org (verified 2026-12-28) | Local pack (2026-11-15) | State |
 |-----------|----------------|---------------------------------|-------------------------|-------|
-| **SafeWebCore** | `1.12.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15), `1.10.0` (2026-12-02) | `SafeWebCore.1.11.0.nupkg` + `.snupkg` | **Published 2026-12-28 (1.11.0)** by [run 52301302935](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/52301302935) — additive companion release (Request Blocking + fraud ban bridge + JwtBearer 1.1.3 security patch); 1.10.0 was published 2026-12-02 by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
+| **SafeWebCore** | `1.12.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15), `1.10.0` (2026-12-02) | `SafeWebCore.1.11.0.nupkg` + `.snupkg` | **Published 2026-12-28 (1.12.0)** by [run 52336475709](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/52336475709) — the Redis ban store release; 1.11.0 (Request Blocking + fraud ban bridge + JwtBearer 1.1.3) was published earlier the same day by [run 52301302935](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/52301302935) |
 | **SafeWebCore.FraudDetection** | `1.2.0` | `1.0.0`, `1.1.0`, `1.1.1`, **`1.2.0`** (2026-11-15) | `SafeWebCore.FraudDetection.1.2.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0`; no code change |
 | **SafeWebCore.JwtBearer** | `1.1.3` | `1.0.0`, `1.0.1`, `1.1.0` (2026-11-15), `1.1.1`, `1.1.2` (2026-12-02) | `SafeWebCore.JwtBearer.1.1.0.nupkg` + `.snupkg` | **Published 2026-12-28 (1.1.3) — security patch**: `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.16` / `11.0.1` removes CVE-2026-128145 (`Microsoft.Bcl.Cryptography` 10.0.15 / 11.0.0) from the dependency graph; no code change. 1.1.1/1.1.2 were the earlier dependency-maintenance and README repack |
 | **SafeWebCore.RequestBlocking** | `1.0.0` | — (new package) | not packed yet | **Published 2026-12-28 (1.0.0)** — request blocking with country/IP/UA/path rules, an optional HTML page for browsers next to a status-code-only answer for API calls, opt-in auto-ban, spoof-proof header trust, `IBlockedRequestSink` events, metrics and fail-fast validation; covered by `tests/SafeWebCore.RequestBlocking.Tests` (160 tests per target) |
-| **SafeWebCore.RequestBlocking.Redis** | `1.0.0` | — (new package) | not packed yet | **Prepared (1.12.0)** — Redis `IIpBanStore`: shared bans and auto-ban counters across sites and instances (site A bans, site B rejects), atomic Lua counter, local decision cache, fail-open; covered by `tests/SafeWebCore.RequestBlocking.Redis.Tests` (32 tests per target) |
+| **SafeWebCore.RequestBlocking.Redis** | `1.0.0` | — (new package) | not packed yet | **Published 2026-12-28 (1.0.0)** — Redis `IIpBanStore`: shared bans and auto-ban counters across sites and instances (site A bans, site B rejects), atomic Lua counter, local decision cache, fail-open; covered by `tests/SafeWebCore.RequestBlocking.Redis.Tests` (32 tests per target) |
 | **SafeWebCore.FraudDetection.RequestBlocking** | `1.0.0` | — (new package) | not packed yet | **Published 2026-12-28 (1.0.0)** — bridge from a fraud verdict to an address ban through `IIpBanStore` (BlockRequest / RiskLevel / scanner / score triggers, authorized pen-tests skipped, structured ban logging, fail-fast validation); covered by `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests` (35 tests per target) and end-to-end by `examples/RequestBlockingDemo` |
 | **SafeWebCore.Analyzers** | `1.0.0-preview.7` | `1.0.0-preview.1`, `1.0.0-preview.2` | — (not packed yet) | **Prepared** — analyzer unit tests, mutation suite and SWC005–SWC009 on top of the Roslyn 5.12.0 bump; **published 2026-12-02** by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
 | **SafeWebCore.Testing** | `1.0.0-preview.8` | `1.0.0-preview.1`, `1.0.0-preview.2`, `1.0.0-preview.3` (2026-11-15) | `SafeWebCore.Testing.1.0.0-preview.3.nupkg` | **Prepared** — pins `Microsoft.AspNetCore.Mvc.Testing` (`10.0.15` / `11.0.0`) and keeps `xunit.v3.assert` 4.0.3; adds the `SafeWebCore.Testing.Tests` suite, the `AssertHeaderExists` content-header fix and the `AssertHeaderValue` / `AssertHasNoHeader` / `AssertCspDirective` helpers; **published 2026-12-02** by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
@@ -28,7 +28,7 @@ Non-packable (not NuGet candidates): test projects, examples, benchmarks.
 
 ---
 
-## Release 1.12.0 — prepared 2026-12-28
+## Release 1.12.0 — published 2026-12-28
 
 The Redis ban store completes the request-blocking suite: one shared decision for every instance and every site. The
 core middleware and the packages shipped in 1.11.0 are unchanged, so SemVer says **minor**.
@@ -49,6 +49,11 @@ findings in the new code, and the flat container confirmed that `1.12.0` and `Sa
 
 Manual: rebuilt as `docs/SafeWebCore-Manual-1.12.0.pdf` plus the single-file export — 24 chapters, with the new chapter
 23 on the Redis store and an expanded chapter 22 on request blocking.
+
+Published 2026-12-28 by [run 52336475709](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/52336475709): `SafeWebCore` `1.12.0` (+`.snupkg`)
+and `SafeWebCore.RequestBlocking.Redis` `1.0.0` (+`.snupkg`) were pushed; the other six packages were already live and were
+skipped by `--skip-duplicate`. nuget.org indexes a new package id asynchronously, so the flat container may list it a
+few minutes after the push.
 ## Release 1.11.0 — published 2026-12-28
 
 The additive companion release: two new packages plus a security patch. The core middleware's public API, defaults,
