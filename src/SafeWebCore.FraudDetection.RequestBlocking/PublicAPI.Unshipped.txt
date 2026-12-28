@@ -1,0 +1,28 @@
+﻿#nullable enable
+const SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.DefaultSectionName = "SafeWebCore:FraudDetection:RequestBlocking" -> string!
+SafeWebCore.FraudDetection.RequestBlocking.Extensions.FraudBanBridgeServiceCollectionExtensions
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanBridgeOptionsValidator
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanBridgeOptionsValidator.FraudBanBridgeOptionsValidator() -> void
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanBridgeOptionsValidator.Validate(string? name, SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions! options) -> Microsoft.Extensions.Options.ValidateOptionsResult!
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanEventSink
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanEventSink.FraudBanEventSink(SafeWebCore.RequestBlocking.Abstractions.IIpBanStore! banStore, Microsoft.Extensions.Options.IOptionsMonitor<SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions!>! options, Microsoft.AspNetCore.Http.IHttpContextAccessor! httpContextAccessor, Microsoft.Extensions.Logging.ILogger<SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanEventSink!>! logger) -> void
+SafeWebCore.FraudDetection.RequestBlocking.Infrastructure.FraudBanEventSink.OnFraudEvent(SafeWebCore.FraudDetection.Abstractions.FraudEvent! fraudEvent) -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanDetectedScanners.get -> bool
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanDetectedScanners.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanDuration.get -> System.TimeSpan
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanDuration.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanOnBlockRequest.get -> bool
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.BanOnBlockRequest.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.Enabled.get -> bool
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.Enabled.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.FraudBanBridgeOptions() -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.MinimumRiskLevel.get -> SafeWebCore.FraudDetection.Models.RiskLevel?
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.MinimumRiskLevel.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.MinimumSuspicionScore.get -> int
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.MinimumSuspicionScore.set -> void
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.SkipAuthorizedPenTests.get -> bool
+SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions.SkipAuthorizedPenTests.set -> void
+static SafeWebCore.FraudDetection.RequestBlocking.Extensions.FraudBanBridgeServiceCollectionExtensions.AddFraudBanBridge(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.FraudDetection.RequestBlocking.Extensions.FraudBanBridgeServiceCollectionExtensions.AddFraudBanBridge(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string! sectionName = "SafeWebCore:FraudDetection:RequestBlocking") -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static SafeWebCore.FraudDetection.RequestBlocking.Extensions.FraudBanBridgeServiceCollectionExtensions.AddFraudBanBridge(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<SafeWebCore.FraudDetection.RequestBlocking.Options.FraudBanBridgeOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
