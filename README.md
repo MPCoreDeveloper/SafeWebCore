@@ -469,7 +469,15 @@ app.UseSafeWebCoreRequestBlocking();   // first in the pipeline, after UseForwar
 builder.Services.AddSafeWebCoreRequestBlockingRedisStore("redis.internal:6379,abortConnect=false");
 ```
 
+[![NuGet](https://img.shields.io/nuget/v/SafeWebCore.RequestBlocking.Redis.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.RequestBlocking.Redis)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/SafeWebCore.RequestBlocking.Redis.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.RequestBlocking.Redis)
+
+```bash
+dotnet add package SafeWebCore.RequestBlocking.Redis
+```
+
 Full API, options and defaults: **[`src/SafeWebCore.RequestBlocking/README.md`](src/SafeWebCore.RequestBlocking/README.md)** ·
+Redis store: **[`src/SafeWebCore.RequestBlocking.Redis/README.md`](src/SafeWebCore.RequestBlocking.Redis/README.md)** ·
 Incident playbook (edge first, then app): **[`docs/recipes/block-attackers.md`](docs/recipes/block-attackers.md)** ·
 Runnable demo: **[`examples/RequestBlockingDemo/`](examples/RequestBlockingDemo/)**
 

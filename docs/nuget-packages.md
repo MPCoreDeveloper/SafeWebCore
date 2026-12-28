@@ -52,8 +52,9 @@ Manual: rebuilt as `docs/SafeWebCore-Manual-1.12.0.pdf` plus the single-file exp
 
 Published 2026-12-28 by [run 52336475709](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/52336475709): `SafeWebCore` `1.12.0` (+`.snupkg`)
 and `SafeWebCore.RequestBlocking.Redis` `1.0.0` (+`.snupkg`) were pushed; the other six packages were already live and were
-skipped by `--skip-duplicate`. nuget.org indexes a new package id asynchronously, so the flat container may list it a
-few minutes after the push.
+skipped by `--skip-duplicate`. Both new versions were confirmed on the flat container shortly after the push (core
+`1.12.0` and `SafeWebCore.RequestBlocking.Redis` `1.0.0`), and the downloaded packages carry `lib/net10.0` and `lib/net11.0`.
+
 ## Release 1.11.0 — published 2026-12-28
 
 The additive companion release: two new packages plus a security patch. The core middleware's public API, defaults,
