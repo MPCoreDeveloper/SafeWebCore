@@ -42,7 +42,8 @@
 
 - 📈 **Opt-in metrics** — `System.Diagnostics.Metrics` counters for core middleware and fraud detection
 - 🚨 **Fraud action pipeline** — `IFraudEventSink` / `FraudEvent` for reacting to fraud analysis results (logging, webhooks, custom actions)
-- 📦 **Companion packages** — `SafeWebCore.JwtBearer`, `SafeWebCore.FraudDetection`, `SafeWebCore.Analyzers` (preview), and `SafeWebCore.Testing` (preview)
+- 📦 **Companion packages** — `SafeWebCore.RequestBlocking`, `SafeWebCore.JwtBearer`, `SafeWebCore.FraudDetection`, `SafeWebCore.FraudDetection.RequestBlocking`, `SafeWebCore.Analyzers` (preview), and `SafeWebCore.Testing` (preview)
+- 🚫 **Request blocking** — `SafeWebCore.RequestBlocking` stops attacker traffic before your endpoints run: country allow/deny lists (`AllowOnlyNetherlands()`), IP/CIDR ranges, scanner user agents, wildcard attack paths and an opt-in auto-ban
 - 📖 **Recipe docs** — practical integration guides under `docs/recipes/`
 - ✅ **Actionable startup validation** — remediation guidance for CSP mode, path prefixes, additional headers, and reporting endpoints
 
@@ -380,6 +381,7 @@ Three complete, runnable ASP.NET Core applications demonstrating different integ
 | [**MvcApp**](examples/MvcApp/) | MVC + Razor Views | Typed policy builders, path policies, nonce TagHelpers, controller attributes |
 | [**ApiService**](examples/ApiService/) | Web API Controllers | Custom CSP report sink, endpoint overrides, API preset |
 | [**JwtBearerDemo**](examples/JwtBearerDemo/) | Minimal API + JWT | Fixed the dotnet/aspnetcore#67991 silent-401 bug: broken vs. fail-fast authority startup |
+| [**RequestBlockingDemo**](examples/RequestBlockingDemo/) | Minimal API | Request blocking end to end: country/UA/path rules, a page for browsers and a status code for APIs, auto-ban, and a scanner verdict that becomes a real IP ban through the fraud bridge |
 
 
 Each example is fully functional out of the box — just `dotnet run` from the example directory.
@@ -426,6 +428,61 @@ builder.Services.AddSafeWebCoreJwtBearer(
 
 Full API and options: **[`src/SafeWebCore.JwtBearer/README.md`](src/SafeWebCore.JwtBearer/README.md)** ·
 Try it live: [`examples/JwtBearerDemo/`](examples/JwtBearerDemo/)
+
+---
+
+## 🚫 SafeWebCore.RequestBlocking (companion module)
+
+[![NuGet](https://img.shields.io/nuget/v/SafeWebCore.RequestBlocking.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.RequestBlocking)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/SafeWebCore.RequestBlocking.svg?logo=nuget)](https://www.nuget.org/packages/SafeWebCore.RequestBlocking)
+
+Blocks attacker traffic **before your endpoints run** — the fastest way to react when a country, a network or a
+scanner starts hammering your site.
+
+```bash
+dotnet add package SafeWebCore.RequestBlocking
+```
+
+```csharp
+builder.Services.AddSafeWebCoreRequestBlocking(o =>
+{
+    o.UseCountryHeader("CF-IPCountry", "173.245.48.0/20"); // only believed from these ranges
+    o.AllowOnlyNetherlands();                              // or o.BlockCountries("US")
+    o.BlockIpRanges("203.0.113.0/24");
+    o.BlockUserAgentTokens("sqlmap", "nikto");
+    o.BlockPaths("/wp-admin*", "*.php");
+    o.UseBlockedHtmlPage("Geen toegang", "Deze site is alleen bereikbaar vanuit Nederland.");
+    o.AutoBan.Enabled = true;
+});
+
+app.UseSafeWebCoreRequestBlocking();   // first in the pipeline, after UseForwardedHeaders()
+```
+
+- 🌍 country allow/deny lists, IP + IPv4/IPv6 CIDR rules, user-agent tokens, wildcard paths
+- 🧑‍💻 browsers get an optional self-contained page, API calls and scripts get only the status code
+- 🔁 opt-in auto-ban for repeat offenders, replaceable `IIpBanStore` for multi-instance setups
+- 🔒 header-based country/client-IP resolution only from `TrustedProxyIpRanges` (spoof-proof)
+- 📣 `IBlockedRequestSink` events for SIEM/mail/webhooks, metrics, fail-fast validation
+
+Full API, options and defaults: **[`src/SafeWebCore.RequestBlocking/README.md`](src/SafeWebCore.RequestBlocking/README.md)** ·
+Incident playbook (edge first, then app): **[`docs/recipes/block-attackers.md`](docs/recipes/block-attackers.md)** ·
+Runnable demo: **[`examples/RequestBlockingDemo/`](examples/RequestBlockingDemo/)**
+
+### Fraud verdicts become bans
+
+[`SafeWebCore.FraudDetection.RequestBlocking`](src/SafeWebCore.FraudDetection.RequestBlocking/README.md) is the bridge
+between the two companion packages: when the detector recommends `BlockRequest` — or the risk level, suspicion score
+or scanner signal crosses your threshold — the client address is banned in the same `IIpBanStore` the middleware
+consults, so the next request costs one lookup. Authorized penetration tests are never banned.
+
+```csharp
+builder.Services.AddSafeWebCoreFraudDetection(o => o.EnablePenTestDetection = true);
+builder.Services.AddFraudBanBridge(o =>
+{
+    o.BanDuration = TimeSpan.FromMinutes(30);
+    o.MinimumRiskLevel = RiskLevel.High;
+});
+```
 
 ---
 

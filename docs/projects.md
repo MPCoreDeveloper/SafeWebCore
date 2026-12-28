@@ -17,6 +17,8 @@ SafeWebCore/
 │   ├── SafeWebCore/              # Core security-headers middleware (NuGet)
 │   ├── SafeWebCore.FraudDetection/  # Optional fraud module (NuGet candidate)
 │   ├── SafeWebCore.JwtBearer/    # Optional JWT authority validation + hardening module (NuGet)
+│   ├── SafeWebCore.RequestBlocking/  # Optional request blocking: country/IP/UA/path rules + auto-ban (NuGet)
+│   ├── SafeWebCore.FraudDetection.RequestBlocking/  # Bridge: a fraud verdict bans the address in IIpBanStore (NuGet)
 
 │   ├── SafeWebCore.Analyzers/    # Roslyn analyzers (NuGet preview candidate)
 │   └── SafeWebCore.Testing/      # Test helpers (NuGet preview candidate)
@@ -25,13 +27,16 @@ SafeWebCore/
 │   ├── SafeWebCore.FraudDetection.Tests/
 │   ├── SafeWebCore.JwtBearer.Tests/
 │   ├── SafeWebCore.Analyzers.Tests/
-│   └── SafeWebCore.Testing.Tests/
+│   ├── SafeWebCore.Testing.Tests/
+│   ├── SafeWebCore.RequestBlocking.Tests/
+│   └── SafeWebCore.FraudDetection.RequestBlocking.Tests/
 ├── examples/                     # Runnable sample apps (not packed)
 │   ├── MinimalApi/
 │   ├── MvcApp/
 │   ├── ApiService/
 │   ├── FraudDetectionDemo/
-│   └── JwtBearerDemo/
+│   ├── JwtBearerDemo/
+│   └── RequestBlockingDemo/
 ├── benchmarks/                   # BenchmarkDotNet suites (not packed)
 │   └── SafeWebCore.Benchmarks/
 ├── docs/                         # Product + contributor documentation
@@ -46,6 +51,8 @@ SafeWebCore/
 | SafeWebCore | `src/SafeWebCore/SafeWebCore.csproj` |
 | SafeWebCore.FraudDetection | `src/SafeWebCore.FraudDetection/SafeWebCore.FraudDetection.csproj` |
 | SafeWebCore.JwtBearer | `src/SafeWebCore.JwtBearer/SafeWebCore.JwtBearer.csproj` |
+| SafeWebCore.RequestBlocking | `src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj` |
+| SafeWebCore.FraudDetection.RequestBlocking | `src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj` |
 | SafeWebCore.Analyzers | `src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj` |
 | SafeWebCore.Testing | `src/SafeWebCore.Testing/SafeWebCore.Testing.csproj` |
 | SafeWebCore.Tests | `tests/SafeWebCore.Tests/SafeWebCore.Tests.csproj` |
@@ -53,12 +60,15 @@ SafeWebCore/
 | SafeWebCore.JwtBearer.Tests | `tests/SafeWebCore.JwtBearer.Tests/SafeWebCore.JwtBearer.Tests.csproj` |
 | SafeWebCore.Analyzers.Tests | `tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj` |
 | SafeWebCore.Testing.Tests | `tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj` |
+| SafeWebCore.RequestBlocking.Tests | `tests/SafeWebCore.RequestBlocking.Tests/SafeWebCore.RequestBlocking.Tests.csproj` |
+| SafeWebCore.FraudDetection.RequestBlocking.Tests | `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests/SafeWebCore.FraudDetection.RequestBlocking.Tests.csproj` |
 | SafeWebCore.Benchmarks | `benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj` |
 | MinimalApi | `examples/MinimalApi/MinimalApi.csproj` |
 | MvcApp | `examples/MvcApp/MvcApp.csproj` |
 | ApiService | `examples/ApiService/ApiService.csproj` |
 | FraudDetectionDemo | `examples/FraudDetectionDemo/FraudDetectionDemo.csproj` |
 | JwtBearerDemo | `examples/JwtBearerDemo/JwtBearerDemo.csproj` |
+| RequestBlockingDemo | `examples/RequestBlockingDemo/RequestBlockingDemo.csproj` |
 
 ---
 
@@ -323,6 +333,70 @@ Consumer-facing test helpers for asserting security headers, CSP mode, and nonce
 
 - `src/SafeWebCore.Testing/README.md`
 - Referenced from `docs/README.md` quick reference
+
+---
+
+## 4b. SafeWebCore.RequestBlocking (new, Unreleased)
+
+| Attribute | Value |
+|-----------|--------|
+| **Path** | `src/SafeWebCore.RequestBlocking/` |
+| **TFM** | `net10.0` + `net11.0` |
+| **Package** | `SafeWebCore.RequestBlocking` `1.0.0` (new companion package) |
+| **Dependencies** | `Microsoft.AspNetCore.App` framework reference only |
+
+### Purpose
+
+Reject attacker traffic before the endpoints run: country allow/deny lists, exact IP addresses, IPv4/IPv6 CIDR
+ranges, user-agent tokens, wildcard path patterns, never-block exclusions and an opt-in auto-ban with a
+replaceable `IIpBanStore`. The block response follows the client — an optional self-contained HTML page for
+browser navigations, the status code (or a plain-text body) for API calls and scripts. Header-based
+country/client-IP resolution is trusted only from `TrustedProxyIpRanges`, and the startup validator rejects a
+header without them.
+
+### Extensibility points
+
+- `IClientCountryResolver` — plug in your own geo-IP provider
+- `IIpBanStore` — share bans across instances (Redis, distributed cache, your WAF)
+- `IBlockedRequestSink` — SIEM/mail/webhook delivery for blocked requests
+- `SkipRequestBlockingAttribute` — exempt a single endpoint
+
+### Documentation
+
+- `src/SafeWebCore.RequestBlocking/README.md` (packaged README)
+- `docs/recipes/block-attackers.md` (incident playbook: edge first, then the app)
+- Covered by `tests/SafeWebCore.RequestBlocking.Tests` (160 tests per target framework)
+
+---
+
+
+## 4c. SafeWebCore.FraudDetection.RequestBlocking (new, Unreleased)
+
+| Attribute | Value |
+|-----------|--------|
+| **Path** | `src/SafeWebCore.FraudDetection.RequestBlocking/` |
+| **TFM** | `net10.0` + `net11.0` |
+| **Package** | `SafeWebCore.FraudDetection.RequestBlocking` `1.0.0` (new companion package) |
+| **Dependencies** | `SafeWebCore.FraudDetection`, `SafeWebCore.RequestBlocking`, `Microsoft.AspNetCore.App` |
+
+### Purpose
+
+Closes the gap between detection and enforcement: `FraudBanEventSink` observes `FraudEvent` and calls
+`IIpBanStore.Ban(...)` when `RecommendedAction.BlockRequest`, a minimum `RiskLevel`, a detected scanner or a
+minimum suspicion score fires. Authorized pen-tests and bypassed detections are skipped by default; the address
+comes from the event fingerprint when present, otherwise from the current HTTP request.
+
+### Registration
+
+`AddFraudBanBridge()`, `AddFraudBanBridge(o => …)`, `AddFraudBanBridge(configuration)` — section
+`SafeWebCore:FraudDetection:RequestBlocking`. The bridge registers the blocking services but never enables
+`SafeWebCore.FraudDetection` on its own.
+
+### Documentation
+
+- `src/SafeWebCore.FraudDetection.RequestBlocking/README.md` (packaged README)
+- Covered by `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests` (35 tests per target framework)
+- End-to-end demo: `examples/RequestBlockingDemo`
 
 ---
 

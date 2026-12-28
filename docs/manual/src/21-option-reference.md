@@ -117,6 +117,61 @@ The configuration section name is `SafeWebCore:FraudDetection` (`FraudDetectionO
 | `AllowedTokenTypes` | `JWT`, `at+jwt` |
 | `AllowedAlgorithms`, `ValidIssuers`, `ValidAudiences` | empty |
 
+## Request blocking — `RequestBlockingOptions`
+
+Section `SafeWebCore:RequestBlocking`. Explained in Chapter 22.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `Enabled` | `true` | Keep the registration, disable the rules |
+| `AllowedCountries` / `BlockedCountries` | empty | ISO 3166-1 alpha-2 allow-list / deny-list |
+| `BlockUnknownCountry` | `false` | Reject requests whose country cannot be resolved |
+| `AllowedIpAddresses` / `AllowedIpRanges` | empty | Unconditional bypass |
+| `BlockedIpAddresses` / `BlockedIpRanges` | empty | Addresses and CIDR ranges to reject |
+| `BlockedUserAgentTokens` | empty | Case-insensitive user-agent fragments |
+| `BlockedPathPatterns` | empty | Wildcard paths (`*`, `?`) |
+| `ExcludedPaths` | empty | Path prefixes that are never blocked |
+| `CountryHeaderName` | empty | Edge country header, trusted only from `TrustedProxyIpRanges` |
+| `ClientIpHeaderName` | empty | Edge client-IP header, trusted only from `TrustedProxyIpRanges` |
+| `TrustedProxyIpRanges` | empty | CIDR ranges whose headers are believed |
+| `StatusCode` | `403` | Status returned for every blocked request |
+| `ResponseBody` | `null` | Plain-text body, placeholders allowed |
+| `UseHtmlPageForBrowsers` | **off** | Serve a page to browsers; machines keep only the status code |
+| `HtmlPageBody` | `null` | The page; `null` means the built-in page |
+| `HtmlContentType` | `text/html; charset=utf-8` | Content type of the page |
+| `EmitBlockReasonHeader` | **off** | Add `X-SafeWebCore-Blocked: <reason>` |
+| `LogBlockedRequests` | `true` | Dispatch blocked requests to the sinks |
+
+| `AutoBanOptions` | Default |
+| --- | --- |
+| `Enabled` | **off** |
+| `Threshold` / `Window` / `BanDuration` | `10` / `00:05:00` / `00:30:00` |
+| `CountBlockedRequests` / `CountSuspiciousStatusCodes` | `true` / **off** |
+| `SuspiciousStatusCodes` | `401`, `403`, `404` |
+
+| Helper | Effect |
+| --- | --- |
+| `AllowOnlyNetherlands()`, `AllowOnlyBenelux()`, `AllowOnlyEuropeanUnion()` | Replace `AllowedCountries` with a preset |
+| `BlockCountries(...)`, `BlockIpRanges(...)`, `BlockIpAddresses(...)` | Append a rule |
+| `BlockUserAgentTokens(...)`, `BlockPaths(...)`, `ExcludePaths(...)` | Append a rule |
+| `AllowIpAddresses(...)`, `AllowIpRanges(...)` | Append a bypass |
+| `UseCountryHeader(header, ranges...)`, `UseClientIpHeader(header, ranges...)` | Header plus trusted proxies in one call |
+| `UseBlockedHtmlPage(title, message, contactUrl?)`, `UseBlockedHtmlPageFromFile(path)` | Enable and build the browser page |
+
+## Fraud ban bridge — `FraudBanBridgeOptions`
+
+Section `SafeWebCore:FraudDetection:RequestBlocking`. Explained in Chapter 22.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `Enabled` | `true` | Keep the registration, disable all bans |
+| `BanDuration` | `01:00:00` | How long a banned address stays banned |
+| `BanOnBlockRequest` | `true` | Ban when the detector recommends `BlockRequest` |
+| `MinimumRiskLevel` | `null` (off) | Also ban at this `RiskLevel` or higher |
+| `BanDetectedScanners` | `true` | Ban when the scanner/pen-test heuristics fired |
+| `MinimumSuspicionScore` | `0` (off) | Also ban at this suspicion score or higher |
+| `SkipAuthorizedPenTests` | `true` | Never ban an authorized pen test or a bypassed detection |
+
 ## Diagnostics and registration
 
 | API | Default |

@@ -12,5 +12,6 @@ Practical, copy/paste-friendly guides for common SafeWebCore scenarios.
 - [Report-Only Rollout](report-only-rollout.md)
 - [Behind Reverse Proxy / YARP / IIS / CDN](reverse-proxy.md)
 - [Fraud Detection](fraud-detection.md)
+- [Blocking an active attack (country/IP/auto-ban)](block-attackers.md)
 
 These recipes assume you are using the latest v1.6+ / v1.7 features (path policy inheritance, OWASP/NSwag presets, configuration binding, environment-aware helpers, diagnostics endpoint, etc.).

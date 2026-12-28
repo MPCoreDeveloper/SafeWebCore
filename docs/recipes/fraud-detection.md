@@ -62,6 +62,29 @@ internal sealed class MyFraudSink(ILogger<MyFraudSink> logger) : IFraudEventSink
 
 A webhook sink is available too: `builder.Services.AddFraudWebhookSink("https://soc.example.com/fraud")`.
 
+## 3b. Ban the address instead of only reacting
+
+A sink can do anything, including turning the verdict into an address ban. `SafeWebCore.FraudDetection.RequestBlocking`
+does exactly that, so the next request costs one lookup instead of another analysis:
+
+```csharp
+builder.Services.AddSafeWebCoreFraudDetection(o => o.EnablePenTestDetection = true);
+
+builder.Services.AddFraudBanBridge(o =>
+{
+    o.BanDuration = TimeSpan.FromMinutes(30);
+    o.MinimumRiskLevel = RiskLevel.High;   // optional: also ban on risk, not only on BlockRequest
+});
+
+app.UseSafeWebCoreRequestBlocking();
+```
+
+Triggers: `RecommendedAction.BlockRequest` (on by default), `MinimumRiskLevel`, a detected scanner (on by default) and
+`MinimumSuspicionScore`. Authorized pen-tests and bypassed detections are never banned (`SkipAuthorizedPenTests`). The
+bridge reads the address from the event fingerprint when present, otherwise from the current request — call
+`UseForwardedHeaders()` first behind a proxy. It pulls in the blocking services but never enables fraud detection on its
+own. `examples/RequestBlockingDemo` runs the chain end to end.
+
 ## 4. Inject your own mail module
 
 Notifications stay injectable and event-driven — never hard-coded:

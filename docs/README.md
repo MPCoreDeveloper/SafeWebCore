@@ -6,10 +6,10 @@ Welcome to the SafeWebCore documentation. SafeWebCore is a **.NET 10 and .NET 11
 
 ## 📘 The manual
 
-The manual is the book-length documentation: 22 chapters that go from the first A+ response to the architecture, the
+The manual is the book-length documentation: 23 chapters that go from the first A+ response to the architecture, the
 companion packages and a cookbook.
 
-- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.10.0.pdf)** — A4, with a cover and a contents page; the same content is also available as a [single Markdown file](manual/SafeWebCore-Manual-1.10.0.md).
+- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.10.0.pdf)** — A4, with a cover and a contents page; the same content is also available as a [single Markdown file](manual/SafeWebCore-Manual-1.10.0.md). The Request Blocking chapter ([22](manual/src/22-request-blocking.md)) was added after that edition and is in the next PDF; rebuild it with `dotnet run --project .\tools\SafeWebCore.Manual`.
 - **Read the chapters as Markdown** in [`manual/src`](manual/src). Each file is one chapter, in reading order, and it is
   the source of both the GitHub documentation and the PDF.
 - **Build it yourself:** `dotnet run --project .\tools\SafeWebCore.Manual`. Chrome or Edge is the only prerequisite beyond
@@ -39,6 +39,7 @@ companion packages and a cookbook.
 | [19. Cookbook](manual/src/19-cookbook.md) | Complete recipes: SPA + API, Blazor, CDN, Swagger, health, tests |
 | [20. How This Manual Is Built](manual/src/20-how-this-manual-is-built.md) | The three stages, the Markdown subset, and what the build does not do |
 | [21. Option Reference](manual/src/21-option-reference.md) | Every option, its default, and where it is explained |
+| [22. Request Blocking](manual/src/22-request-blocking.md) | Country/IP/UA/path rules, a page for browsers and a status code for APIs, auto-ban, and a complete incident example |
 
 ---
 
@@ -101,6 +102,7 @@ companion packages and a cookbook.
 | **Preview effective headers and path-policy behavior** | [Advanced Configuration](advanced-configuration.md#diagnostics-endpoint-preview-v14) |
 | **Test security headers** | [Advanced Configuration](advanced-configuration.md#testing-security-headers) |
 | **Use testing helpers** | [SafeWebCore.Testing package](https://www.nuget.org/packages/SafeWebCore.Testing) (preview) |
+| **Block attacker traffic (country, IP, auto-ban)** | [Recipe: blocking an active attack](recipes/block-attackers.md) |
 | **Understand planned roadmap work** | [Roadmap](roadmap.md) |
 | **Review compatibility rules before contributing** | [Backward Compatibility Policy](development/backward-compatibility-policy.md) |
 | **Triage a SonarCloud finding (or check the accepted ones)** | [SonarCloud Triage](development/sonarcloud-triage.md) |

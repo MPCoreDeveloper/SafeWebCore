@@ -225,3 +225,17 @@ curl -sI http://localhost:5000 | grep -i strict-transport
 - Explore **[CSP Configuration](csp-configuration.md)** for advanced nonce patterns and directive customization
 - Read **[Advanced Configuration](advanced-configuration.md)** for custom policies, CSP reporting, and troubleshooting
 - Check **[Presets](presets.md)** for all available preset profiles and their defaults
+
+## Companion-module demos
+
+Beyond the three core examples, the repository ships runnable demos for the companion packages:
+
+| Demo | Shows |
+|------|-------|
+| `examples/JwtBearerDemo` | A broken JWT authority versus a fail-fast startup (`SafeWebCore.JwtBearer`) |
+| `examples/FraudDetectionDemo` | Geo-cultural scoring, `ClientFingerprintData`, `IFraudDetector.Analyze`, a custom `IFraudEventSink` |
+| `examples/RequestBlockingDemo` | Request blocking end to end: country/UA/path rules, a browser page next to a status code for API calls, auto-ban, and a scanner verdict that becomes a real IP ban through `SafeWebCore.FraudDetection.RequestBlocking` |
+
+See [`examples/README.md`](../examples/README.md) for the run instructions, and
+[`recipes/block-attackers.md`](recipes/block-attackers.md) for the incident playbook.
+

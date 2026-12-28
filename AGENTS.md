@@ -1,7 +1,7 @@
 # SafeWebCore
 
 .NET 10 / .NET 11 security-header middleware for ASP.NET Core (multi-targeted, C# 15 on the net11.0 target), aiming for
-an A+ on securityheaders.com. Libraries in `src/` (SafeWebCore, .FraudDetection, .JwtBearer, .Analyzers, .Testing),
+an A+ on securityheaders.com. Libraries in `src/` (SafeWebCore, .FraudDetection, .JwtBearer, .RequestBlocking, .FraudDetection.RequestBlocking, .Analyzers, .Testing),
 xUnit v3 tests in `tests/`, samples in `examples/`, BenchmarkDotNet in `benchmarks/`. Docs index: `docs/README.md`.
 Spec-driven workflow: Spec Kit constitution `.specify/memory/constitution.md`, commands `.clinerules/workflows/`,
 feature specs `specs/`, guide `docs/development/spec-kit-workflow.md`.
