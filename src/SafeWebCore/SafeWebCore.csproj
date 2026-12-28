@@ -13,7 +13,7 @@
   <!-- NuGet Package Metadata -->
   <PropertyGroup>
     <PackageId>SafeWebCore</PackageId>
-    <Version>1.11.0</Version>
+    <Version>1.12.0</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore</Product>
@@ -26,15 +26,13 @@
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
         <PackageReleaseNotes>
-## v1.11.0 — Request blocking, and a fraud verdict that becomes a ban
+## v1.12.0 — One ban list for the whole cluster
 
-**100% backwards compatible** — the changes are additive companion packages; the core middleware's public API, defaults, presets and configuration paths are unchanged.
+**100% backwards compatible** — an additive companion package; the core middleware and the packages shipped in 1.11.0 are unchanged.
 
 **What changed:**
-- New **`SafeWebCore.RequestBlocking` 1.0.0**: blocks attacker traffic before the endpoints with country allow/deny lists, IP and IPv4/IPv6 CIDR rules, user-agent tokens, wildcard path patterns and an opt-in auto-ban — plus an optional self-contained HTML page for browser navigations while API calls keep receiving only the status code.
-- New **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0**: a `FraudEvent` that recommends `BlockRequest`, or crosses your risk-level/score/scanner threshold, bans the client address in the same `IIpBanStore` the blocking middleware consults.
-- **`SafeWebCore.JwtBearer` 1.1.3**: `Microsoft.AspNetCore.Authentication.JwtBearer` moves to 10.0.16 / 11.0.1, removing CVE-2026-128145 (`Microsoft.Bcl.Cryptography` 10.0.15 / 11.0.0) from the dependency graph.
-- New example `examples/RequestBlockingDemo` and manual chapter 22 (request blocking), plus the `docs/recipes/block-attackers.md` incident playbook.
+- New **`SafeWebCore.RequestBlocking.Redis` 1.0.0**: an `IIpBanStore` on Redis. Bans and the auto-ban hit counter are shared by every instance **and every site**, so an address that site A bans is rejected by site B on its next request — without site B detecting anything itself. Two TTL keys per address, an atomic `INCR` + `PEXPIRE` Lua counter, a two-second local decision cache that keeps the hot path off Redis, and a fail-open policy (`FailOpen`) with one throttled warning per 30 seconds when Redis is unavailable.
+- Documentation: manual **chapter 23** (the Redis store, in full) next to the expanded **chapter 22** (request blocking, including the fraud ban bridge), rebuilt as the 1.12.0 PDF.
 
 See CHANGELOG.md and docs/ for full details.
     </PackageReleaseNotes>

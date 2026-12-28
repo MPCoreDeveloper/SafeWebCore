@@ -2,13 +2,11 @@
 
 A lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. Targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box.
 
-**Current version:** 1.11.0
+**Current version:** 1.12.0
 
-New in 1.11.0 (additive companion release — the core middleware's API, defaults, presets and configuration paths are unchanged):
-- **`SafeWebCore.RequestBlocking` 1.0.0** — block attacker traffic before your endpoints: country allow/deny lists (`AllowOnlyNetherlands()`), IP and IPv4/IPv6 CIDR rules, user-agent tokens, wildcard paths and an opt-in auto-ban. A blocked browser can receive a self-contained HTML page while API calls keep receiving only the status code. Header-based country/client-IP resolution is trusted only from `TrustedProxyIpRanges`.
-- **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0** — a `FraudEvent` that recommends `BlockRequest` (or crosses your risk/score/scanner threshold) bans the address in the same `IIpBanStore`; authorized pen-tests are never banned.
-- **`SafeWebCore.JwtBearer` 1.1.3** — dependency bump that removes CVE-2026-128145 from the dependency graph.
-- **Manual and recipes** — chapter 22 (request blocking) and the `docs/recipes/block-attackers.md` incident playbook.
+New in 1.12.0 (additive companion release — the core middleware's API, defaults, presets and configuration paths are unchanged):
+- **`SafeWebCore.RequestBlocking.Redis` 1.0.0** — an `IIpBanStore` on Redis: bans and the auto-ban hit counter are shared by every instance and every site, so site B rejects an address that site A banned. Atomic Lua counter, TTL keys, a two-second local decision cache and fail-open behavior with throttled logging.
+- **Manual** — chapter 22 (request blocking, including the fraud ban bridge) and chapter 23 (the Redis store, in full), rebuilt as the 1.12.0 PDF.
 
 ## Backward Compatibility Goal
 

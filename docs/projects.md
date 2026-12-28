@@ -100,7 +100,7 @@ Coding standards are further enforced by `.editorconfig`.
 |-----------|--------|
 | **Path** | `src/SafeWebCore/` |
 | **PackageId** | `SafeWebCore` |
-| **Version (csproj)** | `1.11.0` |
+| **Version (csproj)** | `1.12.0` |
 | **TFM** | `net10.0` + `net11.0` |
 | **IsPackable** | Yes (default) |
 | **Published on nuget.org** | Yes — `1.0.0` … `1.3.5` |
@@ -404,7 +404,7 @@ comes from the event fingerprint when present, otherwise from the current HTTP r
 
 ---
 
-## 4d. SafeWebCore.RequestBlocking.Redis (new, Unreleased)
+## 4d. SafeWebCore.RequestBlocking.Redis (new, 1.12.0)
 
 | Attribute | Value |
 |-----------|--------|
@@ -623,7 +623,7 @@ SafeWebCore.JwtBearer  (standalone; depends on Microsoft.AspNetCore.Authenticati
 
 | Project | Maturity | Ship as NuGet? | Recommended version policy |
 |---------|----------|----------------|----------------------------|
-| SafeWebCore | Production (published) | **Yes** (already) | SemVer stable. Latest: **1.11.0** (published 2026-12-28: request blocking and the fraud ban bridge; 1.10.0 was the Permissions-Policy/HSTS feature release) |
+| SafeWebCore | Production (published) | **Yes** (already) | SemVer stable. Latest: **1.12.0** (published 2026-12-28: the Redis ban store and the request-blocking suite; 1.10.0 was the Permissions-Policy/HSTS feature release) |
 | SafeWebCore.FraudDetection | Production (published) | **Yes** (already) | Independent identity. Latest: **1.2.0** (prepared 2026-11-15; 1.1.1 was the previous release) |
 | SafeWebCore.JwtBearer | Production (published) | **Yes** (already) | Independent identity. Latest: **1.1.2** (packaged README correction — the nuget.org page now states .NET 10 and .NET 11; 1.1.1 was the dependency-maintenance patch, 1.1.0 the multi-targeting release) |
 | SafeWebCore.Analyzers | Preview tooling (published) | **Yes (preview only)** | Keep `*-preview.N` until the rules are proven. Latest: **1.0.0-preview.7** (prepared in the working tree — SWC007–SWC010 plus the analyzer test and mutation suites) |

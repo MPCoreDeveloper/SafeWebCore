@@ -10,7 +10,7 @@
 
 **SafeWebCore** is a lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. It targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box — zero configuration required.
 
-**Current version:** 1.11.0
+**Current version:** 1.12.0
 
 ---
 
@@ -101,17 +101,17 @@ builder.Services.AddNetSecureHeaders(opts =>
 
 ---
 
-## 🆕 What's New in v1.11.0
+## 🆕 What's New in v1.12.0
 
-v1.11.0 adds two companion packages and a security patch — 100% backwards compatible: the core middleware's public API,
-defaults, presets and configuration paths are unchanged.
+v1.12.0 adds the Redis ban store — one decision for the whole cluster — and the documentation that goes with it.
+100% backwards compatible: the core middleware and the packages shipped in 1.11.0 are unchanged.
 
 | Improvement | Detail |
 |-------------|--------|
-| **`SafeWebCore.RequestBlocking` 1.0.0** | Blocks attacker traffic before the endpoints: country allow/deny lists, IP + IPv4/IPv6 CIDR rules, user-agent tokens, wildcard paths, an opt-in auto-ban and a spoof-proof header trust model. Browsers can get a self-contained page while API calls receive only the status code |
-| **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0** | Turns a `FraudEvent` that recommends `BlockRequest` (or crosses your risk/score/scanner threshold) into a real address ban in the same `IIpBanStore` |
-| **`SafeWebCore.JwtBearer` 1.1.3** | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 / 11.0.1 removes CVE-2026-128145 from the dependency graph |
-| **Manual chapter 22** | Request blocking, with the browser-page/API-status negotiation, the fraud bridge and a complete incident example |
+| **`SafeWebCore.RequestBlocking.Redis` 1.0.0** | An `IIpBanStore` on Redis: bans and the auto-ban hit counter are shared by every instance **and every site**, so site B rejects an address that site A banned without detecting anything itself |
+| **Atomic and bounded** | Two TTL keys per address, the counter incremented with `INCR` + `PEXPIRE` in one Lua script, and a two-second local cache that keeps the per-request path off Redis |
+| **Survives a Redis outage** | `FailOpen` (default `true`) isolates Redis timeouts and connection failures with one throttled warning per 30 seconds instead of an exception per request |
+| **Manual chapter 23** | The Redis store in full: key space, options, cache-versus-consistency, fail-open policy, cluster operations — plus the expanded chapter 22 on request blocking |
 
 See the full [CHANGELOG](CHANGELOG.md) for details.
 
