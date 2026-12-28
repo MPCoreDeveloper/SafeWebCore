@@ -10,6 +10,7 @@ The manual is the book-length documentation: 23 chapters that go from the first 
 companion packages and a cookbook.
 
 - **[Read or download the manual as a PDF](SafeWebCore-Manual-1.11.0.pdf)** — A4, with a cover and a contents page, including chapter 22 (request blocking). The 1.10.0 edition stays available as [SafeWebCore-Manual-1.10.0.pdf](SafeWebCore-Manual-1.10.0.pdf), and every chapter is also readable as Markdown below.
+- **One file, all chapters:** [`manual/SafeWebCore-Manual-1.11.0.md`](manual/SafeWebCore-Manual-1.11.0.md) is the single-file Markdown export of the same 23 chapters.
 - **Read the chapters as Markdown** in [`manual/src`](manual/src). Each file is one chapter, in reading order, and it is
   the source of both the GitHub documentation and the PDF.
 - **Build it yourself:** `dotnet run --project .\tools\SafeWebCore.Manual`. Chrome or Edge is the only prerequisite beyond

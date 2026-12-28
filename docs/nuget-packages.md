@@ -13,9 +13,9 @@ This document describes every packable project: identity, contents, publish stat
 
 ## Quick status
 
-| PackageId | csproj version | nuget.org (verified 2026-11-15) | Local pack (2026-11-15) | State |
+| PackageId | csproj version | nuget.org (verified 2026-12-28) | Local pack (2026-11-15) | State |
 |-----------|----------------|---------------------------------|-------------------------|-------|
-| **SafeWebCore** | `1.11.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15) | `SafeWebCore.1.9.0.nupkg` + `.snupkg` | **Prepared 2026-11-30** — dependency maintenance + updated packaged `PACKAGE.md`; **published 2026-12-02** by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
+| **SafeWebCore** | `1.11.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15), `1.10.0` (2026-12-02) | `SafeWebCore.1.11.0.nupkg` + `.snupkg` | **Prepared 2026-12-28 (1.11.0)** — additive companion release (Request Blocking + fraud ban bridge + JwtBearer 1.1.3 security patch); 1.10.0 was published 2026-12-02 by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
 | **SafeWebCore.FraudDetection** | `1.2.0` | `1.0.0`, `1.1.0`, `1.1.1`, **`1.2.0`** (2026-11-15) | `SafeWebCore.FraudDetection.1.2.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0`; no code change |
 | **SafeWebCore.JwtBearer** | `1.1.3` | `1.0.0`, `1.0.1`, `1.1.0` (2026-11-15), `1.1.1`, `1.1.2` (2026-12-02) | `SafeWebCore.JwtBearer.1.1.0.nupkg` + `.snupkg` | **Prepared (Unreleased) — security patch**: `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.16` / `11.0.1` removes CVE-2026-128145 (`Microsoft.Bcl.Cryptography` 10.0.15 / 11.0.0) from the dependency graph; no code change. 1.1.1/1.1.2 were the earlier dependency-maintenance and README repack |
 | **SafeWebCore.RequestBlocking** | `1.0.0` | — (new package) | not packed yet | **Prepared (Unreleased)** — request blocking with country/IP/UA/path rules, an optional HTML page for browsers next to a status-code-only answer for API calls, opt-in auto-ban, spoof-proof header trust, `IBlockedRequestSink` events, metrics and fail-fast validation; covered by `tests/SafeWebCore.RequestBlocking.Tests` (160 tests per target) |
@@ -27,6 +27,28 @@ Non-packable (not NuGet candidates): test projects, examples, benchmarks.
 
 ---
 
+## Release 1.11.0 — prepared 2026-12-28
+
+The additive companion release: two new packages plus a security patch. The core middleware's public API, defaults,
+presets and configuration paths are unchanged, so SemVer says **minor**.
+
+| Order | Package | Version | What changed |
+|-------|---------|---------|--------------|
+| 1 | SafeWebCore | **1.11.0** | Release notes and `PACKAGE.md` updated; the `net10.0` and `net11.0` assemblies are unchanged |
+| 2 | SafeWebCore.RequestBlocking | **1.0.0** | New package: country/IP/UA/path rules, a page for browsers next to a status code for APIs, auto-ban, events and metrics |
+| 3 | SafeWebCore.FraudDetection.RequestBlocking | **1.0.0** | New package: a fraud verdict bans the address in the shared `IIpBanStore` |
+| 4 | SafeWebCore.JwtBearer | **1.1.3** | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 / 11.0.1 removes CVE-2026-128145 |
+| 5 | SafeWebCore.FraudDetection | **1.2.0** (unchanged) | Already live; `--skip-duplicate` skips it |
+| 6 | SafeWebCore.Analyzers | **1.0.0-preview.7** (unchanged) | Already live |
+| 7 | SafeWebCore.Testing | **1.0.0-preview.8** (unchanged) | Already live |
+
+Pre-tag verification: `dotnet build` and `dotnet test` green on both target frameworks (**1986** test runs), SonarCloud
+gate **OK** with every rating at A and 0 findings in the new code, and the flat container confirmed that `1.11.0`,
+`1.1.3` and both `1.0.0` versions were still free.
+
+Documentation: `README.md`, `PACKAGE.md` and `CHANGELOG.md` state 1.11.0; the manual is rebuilt as
+`docs/SafeWebCore-Manual-1.11.0.pdf` plus the single-file `docs/manual/SafeWebCore-Manual-1.11.0.md` (23 chapters,
+including the new chapter 22 on request blocking).
 ## Release 1.9.0 — published 2026-11-15
 
 The 1.9.0 release shipped the **multi-targeting** work: every runtime package gained a `lib/net11.0` asset next to the
