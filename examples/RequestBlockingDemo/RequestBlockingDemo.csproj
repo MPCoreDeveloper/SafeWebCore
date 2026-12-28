@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>RequestBlockingDemo</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/SafeWebCore/SafeWebCore.csproj" />
+    <ProjectReference Include="../../src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj" />
+    <ProjectReference Include="../../src/SafeWebCore.FraudDetection/SafeWebCore.FraudDetection.csproj" />
+    <ProjectReference Include="../../src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj" />
+  </ItemGroup>
+
+</Project>

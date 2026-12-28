@@ -1,6 +1,6 @@
 # SafeWebCore – Examples
 
-Five runnable ASP.NET Core applications that demonstrate different integration patterns for [SafeWebCore](../README.md) — including companion-module demos for `SafeWebCore.JwtBearer` and `SafeWebCore.FraudDetection`.
+Six runnable ASP.NET Core applications that demonstrate different integration patterns for [SafeWebCore](../README.md) — including companion-module demos for `SafeWebCore.JwtBearer`, `SafeWebCore.FraudDetection` and `SafeWebCore.RequestBlocking`.
 
 All examples reference the local source projects directly so you can run them straight from a clone — no NuGet restore from the feed required.
 
@@ -13,6 +13,7 @@ All examples reference the local source projects directly so you can run them st
 | [ApiService](ApiService/) | Web API with controllers | API preset, custom `ICspReportSink`, `[SkipNetSecureHeaders]`, `[CspMode]` endpoint overrides |
 | [JwtBearerDemo](JwtBearerDemo/) | Minimal API + JWT | `SafeWebCore.JwtBearer`: broken JWT authority (dotnet/aspnetcore#67991) vs. fail-fast startup |
 | [FraudDetectionDemo](FraudDetectionDemo/) | Minimal API | `SafeWebCore.FraudDetection`: geo-cultural scoring, `ClientFingerprintData`, `IFraudDetector.Analyze`, custom `IFraudEventSink` |
+| [RequestBlockingDemo](RequestBlockingDemo/) | Minimal API | `SafeWebCore.RequestBlocking` + the fraud ban bridge: country/UA/path rules, a page for browsers and a status code for APIs, auto-ban, scanner verdict → real IP ban |
 
 ## Prerequisites
 
@@ -40,6 +41,10 @@ dotnet run
 
 # JwtBearerDemo (read its README first: broken vs. fixed JWT authority)
 cd examples/JwtBearerDemo
+dotnet run
+
+# RequestBlockingDemo (blocking + fraud ban bridge; read its README for the walkthrough)
+cd examples/RequestBlockingDemo
 dotnet run
 ```
 
