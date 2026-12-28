@@ -5,6 +5,8 @@
     <Project Path="src/SafeWebCore.Analyzers/SafeWebCore.Analyzers.csproj" />
     <Project Path="src/SafeWebCore.Testing/SafeWebCore.Testing.csproj" />
     <Project Path="src/SafeWebCore.JwtBearer/SafeWebCore.JwtBearer.csproj" />
+    <Project Path="src/SafeWebCore.RequestBlocking/SafeWebCore.RequestBlocking.csproj" />
+    <Project Path="src/SafeWebCore.FraudDetection.RequestBlocking/SafeWebCore.FraudDetection.RequestBlocking.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SafeWebCore.Tests/SafeWebCore.Tests.csproj" />
@@ -12,6 +14,8 @@
     <Project Path="tests/SafeWebCore.JwtBearer.Tests/SafeWebCore.JwtBearer.Tests.csproj" />
     <Project Path="tests/SafeWebCore.Analyzers.Tests/SafeWebCore.Analyzers.Tests.csproj" />
     <Project Path="tests/SafeWebCore.Testing.Tests/SafeWebCore.Testing.Tests.csproj" />
+    <Project Path="tests/SafeWebCore.RequestBlocking.Tests/SafeWebCore.RequestBlocking.Tests.csproj" />
+    <Project Path="tests/SafeWebCore.FraudDetection.RequestBlocking.Tests/SafeWebCore.FraudDetection.RequestBlocking.Tests.csproj" />
   </Folder>
   <Folder Name="/examples/">
     <Project Path="examples/MinimalApi/MinimalApi.csproj" />
@@ -19,6 +23,7 @@
     <Project Path="examples/ApiService/ApiService.csproj" />
     <Project Path="examples/FraudDetectionDemo/FraudDetectionDemo.csproj" />
     <Project Path="examples/JwtBearerDemo/JwtBearerDemo.csproj" />
+    <Project Path="examples/RequestBlockingDemo/RequestBlockingDemo.csproj" />
   </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/SafeWebCore.Benchmarks/SafeWebCore.Benchmarks.csproj" />
