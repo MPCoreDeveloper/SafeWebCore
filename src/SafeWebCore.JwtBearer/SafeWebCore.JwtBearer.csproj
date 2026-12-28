@@ -12,7 +12,7 @@
   <!-- NuGet Package Metadata -->
   <PropertyGroup>
     <PackageId>SafeWebCore.JwtBearer</PackageId>
-    <Version>1.1.2</Version>
+    <Version>1.1.3</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore.JwtBearer</Product>
@@ -30,12 +30,12 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReleaseNotes>
-## v1.1.2 — Packaged README correction
+## v1.1.3 — Security patch (CVE-2026-128145)
 
-**100% backwards compatible** — no public API, dependency or behavior change; the assembly is identical to 1.1.1.
+**100% backwards compatible** — no public API or behavior change; only the dependency baseline moves.
 
-- The packaged `README.md` (the page nuget.org renders) now states the multi-target support explicitly: the badge reads `.NET 10 &amp; 11` and the prose says the module works on **.NET 10 and .NET 11** (`net10.0` + `net11.0`).
-- Consumers on `net10.0` still need `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 or newer.
+- `Microsoft.AspNetCore.Authentication.JwtBearer` is raised to **10.0.16** (`net10.0`) and **11.0.1** (`net11.0`), so the package no longer resolves `Microsoft.Bcl.Cryptography` **10.0.15** / **11.0.0**, which are affected by [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) (a network-triggered denial-of-service, CVSS 7.5, fixed in 10.0.16 / 11.0.1).
+- Consumers on `net10.0` need `Microsoft.AspNetCore.Authentication.JwtBearer` **10.0.16** or newer.
 
 See CHANGELOG.md and docs/ for full details.
     </PackageReleaseNotes>
@@ -58,11 +58,23 @@ See CHANGELOG.md and docs/ for full details.
   <!-- Per-target ASP.NET Core authentication package: each major ships for its own runtime only,
        so the net11.0 asset references 11.0.0 and the net10.0 asset tracks the 10.0.x servicing line. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- CVE-2026-128145 / GHSA-jhxf-6qff-p2jg: Microsoft.IdentityModel.Tokens 8.19.2 still asks for
+       Microsoft.Bcl.Cryptography 10.0.2, which a network-triggered denial of service affects. Pinning the
+       patched version (10.0.16 on net10.0, 11.0.1 on net11.0) lifts the transitive floor out of the
+       vulnerable range without changing the API this package exposes. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
   </ItemGroup>
 
   <!-- Public API surface tracking for backward compatibility (additive, build-time only) -->
