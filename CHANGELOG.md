@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] — 2026-12-28
+
 ### Added
 - **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0 — the fraud verdict becomes an actual ban.** New companion package that closes the gap between detection and enforcement: `FraudBanEventSink` reacts to every `FraudEvent` and, when a trigger fires (`RecommendedAction.BlockRequest`, a minimum `RiskLevel`, a detected scanner, or a minimum `SuspicionScore`), calls `IIpBanStore.Ban(...)` on the address the blocking middleware already consults. Authorized penetration tests and bypassed detections are skipped by default, the address comes from the event fingerprint when present and otherwise from the current request (`IHttpContextAccessor`), every ban is logged as a `Warning` (`FraudBan`, EventId 4001) with IP/reason/score/risk/duration, and `FraudBanBridgeOptionsValidator` refuses a bridge whose every trigger is off. Registration: `AddFraudBanBridge()`, `AddFraudBanBridge(o => …)` or `AddFraudBanBridge(configuration)` (section `SafeWebCore:FraudDetection:RequestBlocking`); the bridge pulls in the blocking services but never enables `SafeWebCore.FraudDetection` on its own. Covered by `tests/SafeWebCore.FraudDetection.RequestBlocking.Tests` (35 tests per target framework).
 - **`examples/RequestBlockingDemo`** — a runnable minimal API that exercises the whole chain without external services: an A+ header set on allowed responses, country/user-agent/path rules, a browser page next to a status code for API calls, the auto-ban, and a real scanner verdict (`X-ZAP-Initiator` + `OWASP ZAP` user agent) that the bridge turns into an IP ban, with `/demo/unban` excluded from blocking so the demo can always be reset. The demo also proves the wiring in Development (`ValidateOnBuild`), which is how the middleware-registration bug above surfaced. Added to `SafeWebCore.slnx`, the examples table and `examples/README.md`.
@@ -363,7 +365,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Server header removal
 - Comprehensive documentation and test suite
 
-[Unreleased]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.9.0...v1.10.0
 [1.8.1]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/MPCoreDeveloper/SafeWebCore/compare/v1.7.0...v1.8.0

@@ -15,7 +15,7 @@ This document describes every packable project: identity, contents, publish stat
 
 | PackageId | csproj version | nuget.org (verified 2026-11-15) | Local pack (2026-11-15) | State |
 |-----------|----------------|---------------------------------|-------------------------|-------|
-| **SafeWebCore** | `1.10.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15) | `SafeWebCore.1.9.0.nupkg` + `.snupkg` | **Prepared 2026-11-30** — dependency maintenance + updated packaged `PACKAGE.md`; **published 2026-12-02** by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
+| **SafeWebCore** | `1.11.0` | `1.0.0` … `1.7.0`, `1.8.0`, `1.8.1`, `1.9.0` (2026-11-15) | `SafeWebCore.1.9.0.nupkg` + `.snupkg` | **Prepared 2026-11-30** — dependency maintenance + updated packaged `PACKAGE.md`; **published 2026-12-02** by [run 46815939578](https://github.com/MPCoreDeveloper/SafeWebCore/actions/runs/46815939578) |
 | **SafeWebCore.FraudDetection** | `1.2.0` | `1.0.0`, `1.1.0`, `1.1.1`, **`1.2.0`** (2026-11-15) | `SafeWebCore.FraudDetection.1.2.0.nupkg` + `.snupkg` | **Released** — adds `lib/net11.0`; no code change |
 | **SafeWebCore.JwtBearer** | `1.1.3` | `1.0.0`, `1.0.1`, `1.1.0` (2026-11-15), `1.1.1`, `1.1.2` (2026-12-02) | `SafeWebCore.JwtBearer.1.1.0.nupkg` + `.snupkg` | **Prepared (Unreleased) — security patch**: `Microsoft.AspNetCore.Authentication.JwtBearer` `10.0.16` / `11.0.1` removes CVE-2026-128145 (`Microsoft.Bcl.Cryptography` 10.0.15 / 11.0.0) from the dependency graph; no code change. 1.1.1/1.1.2 were the earlier dependency-maintenance and README repack |
 | **SafeWebCore.RequestBlocking** | `1.0.0` | — (new package) | not packed yet | **Prepared (Unreleased)** — request blocking with country/IP/UA/path rules, an optional HTML page for browsers next to a status-code-only answer for API calls, opt-in auto-ban, spoof-proof header trust, `IBlockedRequestSink` events, metrics and fail-fast validation; covered by `tests/SafeWebCore.RequestBlocking.Tests` (160 tests per target) |
@@ -212,7 +212,7 @@ deleted afterwards.
 | Field | Value |
 |-------|--------|
 | PackageId | `SafeWebCore` |
-| Current csproj Version | `1.10.0` (additive feature release prepared 2026-12-01, not yet tagged; `1.9.1` was the dependency-maintenance patch) |
+| Current csproj Version | `1.11.0` (additive companion release prepared 2026-12-28, not yet tagged; `1.10.0` was the Permissions-Policy/HSTS feature release) |
 | Authors | MPCoreDeveloper |
 | Company | Posseth Software |
 | License | MIT (`PackageLicenseExpression`) |

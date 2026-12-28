@@ -10,7 +10,7 @@
 
 **SafeWebCore** is a lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. It targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box — zero configuration required.
 
-**Current version:** 1.9.1
+**Current version:** 1.11.0
 
 ---
 
@@ -101,18 +101,17 @@ builder.Services.AddNetSecureHeaders(opts =>
 
 ---
 
-## 🆕 What's New in v1.9.1
+## 🆕 What's New in v1.11.0
 
-v1.9.1 is a **dependency-maintenance patch** on top of v1.9.0 — 100% backwards compatible: no public API, default, preset or configuration change, and no behavior change on either target. It ships
-the updated companion versions (`SafeWebCore.JwtBearer` **1.1.1**, `SafeWebCore.Testing` **1.0.0-preview.4**,
-`SafeWebCore.Analyzers` **1.0.0-preview.3**) together with the **.NET 11 build** that v1.9.0 added:
+v1.11.0 adds two companion packages and a security patch — 100% backwards compatible: the core middleware's public API,
+defaults, presets and configuration paths are unchanged.
 
 | Improvement | Detail |
 |-------------|--------|
-| **Multi-targeting** | The package now ships `lib/net10.0` **and** `lib/net11.0`. A .NET 11 application resolves the build compiled against .NET 11 (C# 15, .NET 11 JIT) instead of falling back to the `net10.0` asset; .NET 10 applications keep the unchanged `net10.0` build |
-| **C# 15 collection expressions** | `[with(capacity: …)]` and `[with(comparer: …)]` where the capacity or comparer is known, so the diagnostics preview no longer grows its header map. Every emitted header, directive and configuration outcome is identical |
-| **Keyless publishing** | Releases publish through nuget.org trusted publishing (GitHub OIDC exchanged for a one-hour key) instead of a stored API key |
-| **Mutation testing** | [Stryker.NET](docs/development/mutation-testing.md) records what the test suite actually catches, per package, with the baseline scores and the surviving-mutant backlog |
+| **`SafeWebCore.RequestBlocking` 1.0.0** | Blocks attacker traffic before the endpoints: country allow/deny lists, IP + IPv4/IPv6 CIDR rules, user-agent tokens, wildcard paths, an opt-in auto-ban and a spoof-proof header trust model. Browsers can get a self-contained page while API calls receive only the status code |
+| **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0** | Turns a `FraudEvent` that recommends `BlockRequest` (or crosses your risk/score/scanner threshold) into a real address ban in the same `IIpBanStore` |
+| **`SafeWebCore.JwtBearer` 1.1.3** | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 / 11.0.1 removes CVE-2026-128145 from the dependency graph |
+| **Manual chapter 22** | Request blocking, with the browser-page/API-status negotiation, the fraud bridge and a complete incident example |
 
 See the full [CHANGELOG](CHANGELOG.md) for details.
 

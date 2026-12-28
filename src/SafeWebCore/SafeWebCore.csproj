@@ -13,7 +13,7 @@
   <!-- NuGet Package Metadata -->
   <PropertyGroup>
     <PackageId>SafeWebCore</PackageId>
-    <Version>1.10.0</Version>
+    <Version>1.11.0</Version>
     <Authors>MPCoreDeveloper</Authors>
     <Company>Posseth Software</Company>
     <Product>SafeWebCore</Product>
@@ -26,14 +26,15 @@
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
         <PackageReleaseNotes>
-## v1.10.0 — Permissions-Policy coverage and HTTPS-only HSTS
+## v1.11.0 — Request blocking, and a fraud verdict that becomes a ban
 
-**100% backwards compatible** — every change is additive and opt-in; no existing symbol, default, preset or configuration path changed.
+**100% backwards compatible** — the changes are additive companion packages; the core middleware's public API, defaults, presets and configuration paths are unchanged.
 
 **What changed:**
-- `PermissionsFeature` now covers the current Permissions-Policy registry: `bluetooth`, `browsing-topics`, `clipboard-read`, `clipboard-write`, `compute-pressure`, `gamepad`, `identity-credentials-get`, `keyboard-map`, `local-fonts`, `otp-credentials`, `speaker-selection`, `storage-access`, `window-management`, `attribution-reporting`, `private-state-token-issuance` and `private-state-token-redemption` (16 new values, existing values untouched).
-- New `NetSecureHeadersOptions.EmitHstsOnlyOverHttps` (default `false`): when enabled, `Strict-Transport-Security` is only emitted for HTTPS requests.
-- Companion packages move with this release: `SafeWebCore.Analyzers` 1.0.0-preview.7 (adds SWC010) and `SafeWebCore.Testing` 1.0.0-preview.8.
+- New **`SafeWebCore.RequestBlocking` 1.0.0**: blocks attacker traffic before the endpoints with country allow/deny lists, IP and IPv4/IPv6 CIDR rules, user-agent tokens, wildcard path patterns and an opt-in auto-ban — plus an optional self-contained HTML page for browser navigations while API calls keep receiving only the status code.
+- New **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0**: a `FraudEvent` that recommends `BlockRequest`, or crosses your risk-level/score/scanner threshold, bans the client address in the same `IIpBanStore` the blocking middleware consults.
+- **`SafeWebCore.JwtBearer` 1.1.3**: `Microsoft.AspNetCore.Authentication.JwtBearer` moves to 10.0.16 / 11.0.1, removing CVE-2026-128145 (`Microsoft.Bcl.Cryptography` 10.0.15 / 11.0.0) from the dependency graph.
+- New example `examples/RequestBlockingDemo` and manual chapter 22 (request blocking), plus the `docs/recipes/block-attackers.md` incident playbook.
 
 See CHANGELOG.md and docs/ for full details.
     </PackageReleaseNotes>

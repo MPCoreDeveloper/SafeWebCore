@@ -9,7 +9,7 @@ Welcome to the SafeWebCore documentation. SafeWebCore is a **.NET 10 and .NET 11
 The manual is the book-length documentation: 23 chapters that go from the first A+ response to the architecture, the
 companion packages and a cookbook.
 
-- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.10.0.pdf)** — A4, with a cover and a contents page; the same content is also available as a [single Markdown file](manual/SafeWebCore-Manual-1.10.0.md). The Request Blocking chapter ([22](manual/src/22-request-blocking.md)) was added after that edition and is in the next PDF; rebuild it with `dotnet run --project .\tools\SafeWebCore.Manual`.
+- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.11.0.pdf)** — A4, with a cover and a contents page, including chapter 22 (request blocking). The 1.10.0 edition stays available as [SafeWebCore-Manual-1.10.0.pdf](SafeWebCore-Manual-1.10.0.pdf), and every chapter is also readable as Markdown below.
 - **Read the chapters as Markdown** in [`manual/src`](manual/src). Each file is one chapter, in reading order, and it is
   the source of both the GitHub documentation and the PDF.
 - **Build it yourself:** `dotnet run --project .\tools\SafeWebCore.Manual`. Chrome or Edge is the only prerequisite beyond

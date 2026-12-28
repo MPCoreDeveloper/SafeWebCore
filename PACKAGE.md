@@ -2,12 +2,13 @@
 
 A lightweight, high-performance **.NET 10 and .NET 11** middleware library that adds security headers to your ASP.NET Core applications. Targets an **A+ rating** on [securityheaders.com](https://securityheaders.com) out of the box.
 
-**Current version:** 1.9.1
+**Current version:** 1.11.0
 
-New in 1.9.1 (dependency-maintenance patch — no public API, default, preset or configuration change):
-- **No behavior change** — the `net10.0` and `net11.0` builds behave exactly as 1.9.0 did; this patch ships the updated package readme and the companion versions below.
-- **Companion packages** — `SafeWebCore.JwtBearer` moves to `1.1.1` (`Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.15 on `net10.0`, 11.0.0 on `net11.0`), `SafeWebCore.Testing` to `1.0.0-preview.4` (`xunit.v3.assert` 4.0.3) and `SafeWebCore.Analyzers` to `1.0.0-preview.3` (rebuilt against Roslyn 5.12.0). `SafeWebCore.FraudDetection` stays at `1.2.0`.
-- **Multi-targeting from 1.9.0 still applies** — a .NET 11 application resolves the `lib/net11.0` build (C# 15 and the .NET 11 JIT) and a .NET 10 application keeps the unchanged `lib/net10.0` build.
+New in 1.11.0 (additive companion release — the core middleware's API, defaults, presets and configuration paths are unchanged):
+- **`SafeWebCore.RequestBlocking` 1.0.0** — block attacker traffic before your endpoints: country allow/deny lists (`AllowOnlyNetherlands()`), IP and IPv4/IPv6 CIDR rules, user-agent tokens, wildcard paths and an opt-in auto-ban. A blocked browser can receive a self-contained HTML page while API calls keep receiving only the status code. Header-based country/client-IP resolution is trusted only from `TrustedProxyIpRanges`.
+- **`SafeWebCore.FraudDetection.RequestBlocking` 1.0.0** — a `FraudEvent` that recommends `BlockRequest` (or crosses your risk/score/scanner threshold) bans the address in the same `IIpBanStore`; authorized pen-tests are never banned.
+- **`SafeWebCore.JwtBearer` 1.1.3** — dependency bump that removes CVE-2026-128145 from the dependency graph.
+- **Manual and recipes** — chapter 22 (request blocking) and the `docs/recipes/block-attackers.md` incident playbook.
 
 ## Backward Compatibility Goal
 
