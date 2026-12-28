@@ -6,11 +6,11 @@ Welcome to the SafeWebCore documentation. SafeWebCore is a **.NET 10 and .NET 11
 
 ## 📘 The manual
 
-The manual is the book-length documentation: 23 chapters that go from the first A+ response to the architecture, the
+The manual is the book-length documentation: 24 chapters that go from the first A+ response to the architecture, the
 companion packages and a cookbook.
 
-- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.11.0.pdf)** — A4, with a cover and a contents page, including chapter 22 (request blocking). The 1.10.0 edition stays available as [SafeWebCore-Manual-1.10.0.pdf](SafeWebCore-Manual-1.10.0.pdf), and every chapter is also readable as Markdown below.
-- **One file, all chapters:** [`manual/SafeWebCore-Manual-1.11.0.md`](manual/SafeWebCore-Manual-1.11.0.md) is the single-file Markdown export of the same 23 chapters.
+- **[Read or download the manual as a PDF](SafeWebCore-Manual-1.12.0.pdf)** — A4, with a cover and a contents page, including chapter 22 (request blocking) and chapter 23 (the Redis ban store). The earlier editions stay available as [SafeWebCore-Manual-1.11.0.pdf](SafeWebCore-Manual-1.11.0.pdf) and [SafeWebCore-Manual-1.10.0.pdf](SafeWebCore-Manual-1.10.0.pdf).
+- **One file, all chapters:** [`manual/SafeWebCore-Manual-1.12.0.md`](manual/SafeWebCore-Manual-1.12.0.md) is the single-file Markdown export of the same 24 chapters.
 - **Read the chapters as Markdown** in [`manual/src`](manual/src). Each file is one chapter, in reading order, and it is
   the source of both the GitHub documentation and the PDF.
 - **Build it yourself:** `dotnet run --project .\tools\SafeWebCore.Manual`. Chrome or Edge is the only prerequisite beyond
@@ -41,6 +41,7 @@ companion packages and a cookbook.
 | [20. How This Manual Is Built](manual/src/20-how-this-manual-is-built.md) | The three stages, the Markdown subset, and what the build does not do |
 | [21. Option Reference](manual/src/21-option-reference.md) | Every option, its default, and where it is explained |
 | [22. Request Blocking](manual/src/22-request-blocking.md) | Country/IP/UA/path rules, a page for browsers and a status code for APIs, auto-ban, and a complete incident example |
+| [23. SafeWebCore.RequestBlocking.Redis](manual/src/23-request-blocking-redis.md) | The shared ban list: keys, the atomic counter, the local cache, fail-open, and one cluster for all your sites |
 
 ---
 

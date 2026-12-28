@@ -172,6 +172,18 @@ Section `SafeWebCore:FraudDetection:RequestBlocking`. Explained in Chapter 22.
 | `MinimumSuspicionScore` | `0` (off) | Also ban at this suspicion score or higher |
 | `SkipAuthorizedPenTests` | `true` | Never ban an authorized pen test or a bypassed detection |
 
+## Redis ban store — `RedisBanStoreOptions`
+
+Section `SafeWebCore:RequestBlocking:Redis`. Explained in Chapter 23.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `KeyPrefix` | `safewebcore:blocking:` | Key space shared by every site; must not be empty |
+| `LocalCacheDuration` | `00:00:02` | In-process decision cache; `00:00:00` reads Redis per request, maximum 5 minutes |
+| `Database` | `null` | Redis database index; `null` uses the connection default |
+| `MaxCachedAddresses` | `10000` | Bound of the local cache |
+| `FailOpen` | `true` | Redis failure allows traffic (`true`) or surfaces (`false`); one warning per 30 seconds |
+
 ## Diagnostics and registration
 
 | API | Default |

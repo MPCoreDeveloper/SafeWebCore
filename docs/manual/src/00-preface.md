@@ -30,8 +30,9 @@ Razor Tag Helpers, per-path policies, and per-endpoint overrides. Chapters 10 to
 rollout and violation reporting, the diagnostics endpoint, telemetry, custom policies with validation, and configuration
 binding. Chapters 15 to 17 cover the companion packages — fraud detection, JWT bearer hardening, and the analyzers and
 testing helpers. Chapter 18 is the architecture and the compatibility promise. Chapter 19 is a cookbook of complete
-recipes, Chapter 20 turns the lens on this book, Chapter 21 is the option reference, and Chapter 22 is request
-blocking — the one chapter that answers an attack in progress.
+recipes, Chapter 20 turns the lens on this book, Chapter 21 is the option reference, Chapter 22 is request
+blocking — the one chapter that answers an attack in progress — and Chapter 23 is the Redis store that shares the ban
+list across a cluster.
 
 You do not have to read the chapters in order. Each one starts from a complete example and refers to earlier chapters
 only for background.
