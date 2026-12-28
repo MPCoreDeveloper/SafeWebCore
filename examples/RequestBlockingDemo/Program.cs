@@ -125,4 +125,4 @@ app.MapPost("/demo/unban", (HttpContext context, IIpBanStore banStore) =>
     return Results.Ok(new { IpAddress = ip?.ToString(), WasBanned = wasBanned });
 });
 
-app.Run();
+await app.RunAsync();

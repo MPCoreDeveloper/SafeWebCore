@@ -100,7 +100,9 @@ public sealed class RequestBlockingTelemetryTests
     {
         var dispatcher = new BlockedRequestDispatcher(null!, new RequestBlockingMetrics());
 
-        dispatcher.Dispatch(CreateEvent());
+        var exception = Record.Exception(() => dispatcher.Dispatch(CreateEvent()));
+
+        Assert.Null(exception);
     }
 
     private static BlockedRequestEvent CreateEvent() => new()

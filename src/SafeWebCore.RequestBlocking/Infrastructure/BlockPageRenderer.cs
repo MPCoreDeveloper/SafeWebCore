@@ -72,7 +72,10 @@ internal static class BlockPageRenderer
         string? ipAddress,
         string? country,
         string path)
-        => Render(template, reason, statusCode, requestId, ipAddress, country, path, encode: true);
+        => Render(
+            template,
+            new RenderValues(reason, statusCode, requestId, ipAddress, country, path),
+            encode: true);
 
     /// <summary>
     /// Replaces the placeholders in <paramref name="template"/> for a plain-text body.
@@ -93,7 +96,10 @@ internal static class BlockPageRenderer
         string? ipAddress,
         string? country,
         string path)
-        => Render(template, reason, statusCode, requestId, ipAddress, country, path, encode: false);
+        => Render(
+            template,
+            new RenderValues(reason, statusCode, requestId, ipAddress, country, path),
+            encode: false);
 
     /// <summary>
     /// Builds a minimal, self-contained page (inline CSS, no external assets, no JavaScript) for the given
@@ -142,28 +148,29 @@ internal static class BlockPageRenderer
         return builder.ToString();
     }
 
-    private static string Render(
-        string template,
-        string reason,
-        int statusCode,
-        string requestId,
-        string? ipAddress,
-        string? country,
-        string path,
-        bool encode)
+    private static string Render(string template, RenderValues values, bool encode)
     {
         var builder = new StringBuilder(template.Length + 64);
         builder.Append(template);
 
-        Replace(builder, "{reason}", reason, encode);
-        Replace(builder, "{statusCode}", statusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), encode);
-        Replace(builder, "{requestId}", requestId, encode);
-        Replace(builder, "{ipAddress}", ipAddress ?? "unknown", encode);
-        Replace(builder, "{country}", country ?? "unknown", encode);
-        Replace(builder, "{path}", path, encode);
+        Replace(builder, "{reason}", values.Reason, encode);
+        Replace(builder, "{statusCode}", values.StatusCode.ToString(System.Globalization.CultureInfo.InvariantCulture), encode);
+        Replace(builder, "{requestId}", values.RequestId, encode);
+        Replace(builder, "{ipAddress}", values.IpAddress ?? "unknown", encode);
+        Replace(builder, "{country}", values.Country ?? "unknown", encode);
+        Replace(builder, "{path}", values.Path, encode);
 
         return builder.ToString();
     }
+
+    /// <summary>The per-request values that replace the placeholders.</summary>
+    private readonly record struct RenderValues(
+        string Reason,
+        int StatusCode,
+        string RequestId,
+        string? IpAddress,
+        string? Country,
+        string Path);
 
     private static void Replace(StringBuilder builder, string placeholder, string value, bool encode)
         => builder.Replace(placeholder, encode ? WebUtility.HtmlEncode(value) : value);
